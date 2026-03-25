@@ -1,0 +1,291 @@
+# 현재 진행 상황
+
+> 마지막 업데이트: 2026-03-25 22:30
+
+## 마지막 작업 (이번 세션)
+
+### kit-backend-admin 저장소 커밋 완료
+
+**작업 내용**
+- cns_001~007 평가기준/상담관리/작성/조회/평가기준/관리/결과 BE API 구현 완료 (전세션)
+- kit-backend-admin 저장소에 cns 모듈 전체 코드 커밋 완료
+- 파일 변경 사항:
+  - 11개 Controller 파일 수정/신규 (CounselStandardController, CounselController, EvalStandardController, EvalController 등)
+  - 11개 Service 파일 수정/신규
+  - 11개 Mapper 파일 수정/신규
+  - 30+개 DTO 파일 신규
+  - ErrorCode.java 확장 (CNS_001~011 오류코드 추가)
+
+**다음 단계**
+- kit-workspace 저장소 git 초기화 여부 확인 필요
+- kit-backend-admin 커밋이 완료되었으므로, 필요시 kit-workspace에 대한 git 설정 검토
+
+---
+
+### cns_005~007 평가기준/관리/결과 BE API 구현 완료
+
+| 항목 | 엔드포인트 수 | Controller |
+|------|:---:|---|
+| cns_005 평가기준관리 | 11 | EvalStandardController |
+| cns_006 평가관리(행정) | 5 | EvalController |
+| cns_007 평가결과 | 2 | EvalController |
+| **합계** | **18** | 2개 Controller |
+
+**구현 파일 목록**
+- `lesson/eval/controller/EvalStandardController.java` — 11 endpoints
+- `lesson/eval/controller/EvalController.java` — 7 endpoints
+- `lesson/eval/service/EvalStandardService.java`
+- `lesson/eval/service/EvalService.java`
+- `lesson/eval/mapper/EvalStandardMapper.java`
+- `lesson/eval/mapper/EvalMapper.java`
+- `lesson/eval/dto/EvalStandardListRequest.java`
+- `lesson/eval/dto/EvalStandardDTO.java`
+- `lesson/eval/dto/EvalStandardDetailDTO.java`
+- `lesson/eval/dto/EvalStandardListResponse.java`
+- `lesson/eval/dto/EvalStandardSaveRequest.java`
+- `lesson/eval/dto/EvalItemDTO.java`
+- `lesson/eval/dto/EvalItemListResponse.java`
+- `lesson/eval/dto/EvalItemSaveRequest.java`
+- `lesson/eval/dto/EvalItemAddRequest.java`
+- `lesson/eval/dto/EvalAdminListRequest.java`
+- `lesson/eval/dto/EvalAdminListDTO.java`
+- `lesson/eval/dto/EvalAdminListResponse.java`
+- `lesson/eval/dto/EvalStudentListRequest.java`
+- `lesson/eval/dto/EvalStudentDTO.java`
+- `lesson/eval/dto/EvalStudentListResponse.java`
+- `lesson/eval/dto/EvalRecordItemDTO.java`
+- `lesson/eval/dto/EvalRecordDetailDTO.java`
+- `lesson/eval/dto/EvalConfirmRequest.java`
+- `lesson/eval/dto/EvalResultListRequest.java`
+- `lesson/eval/dto/EvalResultListDTO.java`
+- `lesson/eval/dto/EvalResultListResponse.java`
+- `lesson/eval/dto/EvalResultOptionDTO.java`
+- `lesson/eval/dto/EvalResultAnswerDTO.java`
+- `lesson/eval/dto/EvalResultItemDTO.java`
+- `lesson/eval/dto/EvalResultCategoryDTO.java`
+- `lesson/eval/dto/EvalResultDetailDTO.java`
+- `mapper/lesson/eval/EvalStandardMapper.xml`
+- `mapper/lesson/eval/EvalMapper.xml`
+- `common/exception/ErrorCode.java` — CNS_007~011 추가
+
+**참고사항**
+- 평가결과 상세(getResultDetail): 서비스 레이어에서 카테고리별 그룹핑 처리 (LinkedHashMap으로 순서 유지)
+- 서술형 항목 판별: ITEM_TYPE_CD = '184002' → selectAnswerTexts, 그 외 → selectOptionCounts
+- cfmYn 집계: tb_eval_record의 CFM_YN MIN() → 전체가 'Y'여야 확정 (MIN('N','Y')='N')
+- 강사명: AES_DECRYPT + @Value("${db.encryption.key}") 패턴 (GradeService 동일)
+- DBA에 tb_eval_standard, tb_eval_item, tb_eval_standard_item, tb_eval_record, tb_eval_record_item DDL 생성 요청 필요
+
+---
+
+### cns_002~004 상담관리/작성/조회 BE API 구현 완료
+
+| 항목 | 엔드포인트 수 | Controller |
+|------|:---:|---|
+| cns_002 상담관리(행정) | 7 | CounselController |
+| cns_003 상담작성(강사) | 4 | CounselController |
+| cns_004 상담정보조회 | 3 | CounselController |
+| **합계** | **14** | 1개 통합 Controller |
+
+**구현 파일 목록**
+- `lesson/counsel/controller/CounselController.java` — 14 endpoints
+- `lesson/counsel/service/CounselService.java`
+- `lesson/counsel/mapper/CounselMapper.java`
+- `lesson/counsel/dto/CounselAdminStandardListRequest.java`
+- `lesson/counsel/dto/CounselAdminStandardDTO.java`
+- `lesson/counsel/dto/CounselAdminStandardListResponse.java`
+- `lesson/counsel/dto/CounselStudentListRequest.java`
+- `lesson/counsel/dto/CounselStudentDTO.java`
+- `lesson/counsel/dto/CounselStudentListResponse.java`
+- `lesson/counsel/dto/CounselRecordItemDTO.java`
+- `lesson/counsel/dto/CounselRecordSaveRequest.java`
+- `lesson/counsel/dto/CounselRecordDetailDTO.java`
+- `lesson/counsel/dto/CounselConfirmRequest.java`
+- `lesson/counsel/dto/CounselInstructorStudentListRequest.java`
+- `lesson/counsel/dto/CounselInstructorStudentDTO.java`
+- `lesson/counsel/dto/CounselInstructorStudentListResponse.java`
+- `lesson/counsel/dto/CounselInfoStudentListRequest.java`
+- `lesson/counsel/dto/CounselInfoStudentDTO.java`
+- `lesson/counsel/dto/CounselInfoStudentListResponse.java`
+- `lesson/counsel/dto/CounselHistoryDTO.java`
+- `lesson/counsel/dto/CounselHistoryListResponse.java`
+- `mapper/lesson/counsel/CounselMapper.xml`
+- `common/exception/ErrorCode.java` — CNS_004, CNS_005, CNS_006 추가
+
+**참고사항**
+- insertCounselRecord 후 LAST_INSERT_ID()로 PK 조회 (다중 @Param으로 useGeneratedKeys 대신)
+- 강사 권한 검증: counselRecNo → STDNT_NO → tb_instructor_assign.STF_NO 체인 검증
+- tb_counsel_standard의 cfmYn은 tb_counsel_record의 CFM_YN 집계 (별도 컬럼 없음)
+- DBA에 tb_counsel_record, tb_counsel_record_item DDL 생성 요청 필요
+
+---
+
+### cns_001 상담기준관리 BE API 구현 완료
+
+| 항목 | 엔드포인트 수 | Controller | 신규 테이블 |
+|------|:---:|---|---|
+| cns_001 상담기준관리 | 11 | CounselStandardController | tb_counsel_standard, tb_counsel_item, tb_counsel_standard_item |
+
+**구현 파일 목록**
+- `lesson/counsel/controller/CounselStandardController.java`
+- `lesson/counsel/service/CounselStandardService.java`
+- `lesson/counsel/mapper/CounselStandardMapper.java`
+- `lesson/counsel/dto/CounselStandardDTO.java`
+- `lesson/counsel/dto/CounselStandardDetailDTO.java`
+- `lesson/counsel/dto/CounselStandardSaveRequest.java`
+- `lesson/counsel/dto/CounselStandardListRequest.java`
+- `lesson/counsel/dto/CounselStandardListResponse.java`
+- `lesson/counsel/dto/CounselItemDTO.java`
+- `lesson/counsel/dto/CounselItemSaveRequest.java`
+- `lesson/counsel/dto/CounselItemListResponse.java`
+- `lesson/counsel/dto/CounselItemAddRequest.java`
+- `mapper/lesson/counsel/CounselStandardMapper.xml`
+- `common/exception/ErrorCode.java` — CNS_001, CNS_002, CNS_003 추가
+
+**참고사항**
+- 상담기준 등록 시 CNSL_STTUS_CD 기본값 '180001'(상담대기) 하드코딩
+- tb_counsel_standard_item 매핑 추가 시 중복 항목은 건너뜀 (오류 없이 처리)
+- DBA에 tb_counsel_standard, tb_counsel_item, tb_counsel_standard_item DDL 생성 요청 필요
+
+---
+
+### cns 모듈 BE API 구현 시작 (3개 에이전트 병렬 실행)
+
+**상담/평가관리 모듈 전체 BE API 구현 전략**
+
+3개 에이전트가 병렬로 구현 중:
+
+| 에이전트 | 담당 범위 | 예상 엔드포인트 | 신규 테이블 | 상태 |
+|----------|----------|:---:|:---:|---|
+| Agent 1 | cns_001 상담기준관리 | 11 | 3 (counsel_standard, counsel_item, counsel_standard_item) | 진행 중 |
+| Agent 2 | cns_002~004 상담관리/작성/조회 | 14 | 2 (counsel_record, counsel_record_item) | 진행 중 |
+| Agent 3 | cns_005~007 평가기준/관리/결과 | 18 | 5 (eval_standard, eval_item, eval_standard_item, eval_record, eval_record_item) | 진행 중 |
+
+**총계**: 43 endpoints, 10개 신규 테이블
+
+---
+
+### grd_002~004 성적처리/성적조회 BE API 구현 완료
+
+| 항목 | 엔드포인트 수 | Controller | 신규 파일 |
+|------|:---:|---|---|
+| grd_002 성적처리(행정) | 3 | GradeController | GradeController, GradeService, GradeMapper |
+| grd_003 성적처리(강사) | 3 | GradeController (통합) | — (공통 사용) |
+| grd_004 성적정보조회 | 3 | GradeController (통합) | GradeDetailDTO |
+
+**구현 파일 목록**
+- `lesson/grade/controller/GradeController.java` — 9 endpoints
+- `lesson/grade/service/GradeService.java`
+- `lesson/grade/mapper/GradeMapper.java`
+- `lesson/grade/dto/GradeCourseDTO.java`
+- `lesson/grade/dto/GradeCourseListRequest.java`
+- `lesson/grade/dto/GradeCourseListResponse.java`
+- `lesson/grade/dto/GradeScoreListRequest.java`
+- `lesson/grade/dto/GradeScoreListResponse.java`
+- `lesson/grade/dto/GradeScoreSaveRequest.java`
+- `lesson/grade/dto/GradeDetailDTO.java`
+- `lesson/grade/dto/GradeDetailRequest.java`
+- `mapper/lesson/grade/GradeMapper.xml`
+- `common/exception/ErrorCode.java` — GRD_004~007 추가
+
+**참고사항**
+- 성적기준 매칭: tb_lecture에 LCTRE_LANG_CD 없으므로 연도+학기+목적+급수 4개 조건만 (GradeStandardMapper.xml 동일 패턴)
+- 학생이름: tb_student_information.KOR_NM (암호화 없음)
+- 강사명: USER_NM_ENC AES_DECRYPT + @Value("${db.encryption.key}")
+- DBA에 tb_student_grade 테이블 DDL 생성 요청 필요
+
+---
+
+### grd_001 성적기준관리 BE API 구현 완료
+
+| 항목 | 엔드포인트 수 | Controller | 신규 테이블 |
+|------|:---:|---|---|
+| grd_001 성적기준관리 | 4 | GradeStandardController | tb_grade_standard |
+
+**구현 파일 목록**
+- `lesson/grade/controller/GradeStandardController.java`
+- `lesson/grade/service/GradeStandardService.java`
+- `lesson/grade/mapper/GradeStandardMapper.java`
+- `lesson/grade/dto/GradeStandardDTO.java`
+- `lesson/grade/dto/GradeStandardSaveRequest.java`
+- `lesson/grade/dto/GradeStandardListRequest.java`
+- `lesson/grade/dto/GradeStandardListResponse.java`
+- `mapper/lesson/grade/GradeStandardMapper.xml`
+- `common/exception/ErrorCode.java` — GRD_001, GRD_002, GRD_003 추가
+
+**참고사항**
+- `countStudentGradeByStandard` 쿼리: tb_lecture에 언어코드 컬럼 없어 연도+학기+목적+급수 조합으로 매칭 (언어 제외)
+- DBA에 tb_grade_standard 테이블 DDL 생성 요청 필요
+
+---
+
+### cls 모듈 BE API 전체 완료 (cls_003~011)
+
+| 항목 | 엔드포인트 수 | Controller | 신규 테이블 |
+|------|:---:|---|---|
+| cls_003 휴강정보관리 | 4 | ClassCancellationController | tb_class_cancel |
+| cls_004 강좌관리 | 4 | LectureController | tb_lecture |
+| cls_005 수강정보관리 | 7 | EnrollmentController | tb_enrollment_info, tb_enrollment_schedule |
+| cls_006 강사배정 | 5 | InstructorAssignController | tb_instructor_assign, tb_grade_manager |
+| cls_007 시간표관리 | 4 | TimetableController | (없음 — 조회만) |
+| cls_008 수강생배정 | 7 | StudentAssignController | tb_student_enrollment |
+| cls_009 출결관리 | 8 | AttendanceController | tb_attendance |
+| cls_010 강사비관리 | 8 | InstructorFeeController | tb_instructor_fee_standard, tb_instructor_fee |
+| cls_011 강의계획서 | 3 | SyllabusController | tb_syllabus |
+| **합계** | **50** | **9개 Controller** | **11개 테이블** |
+
+### DBA 전달 필요 사항
+- domain/lesson.md에 11개 테이블 DDL 스크립트 포함
+- 상태코드 확정 필요 (tb_code): 수강상태, 출결코드, 강사료기준상태, 지급상태 등
+
+## 현재 진행도 요약
+
+| 상태 | 항목수 | 세부 내용 |
+|------|--------|----------|
+| **done** | 13 | 1차 5개 + 2차 8개 (usr 3, stu 3, cls 2) |
+| **in_progress (BE 완료)** | 20 | cls_003~011 (9) + grd_001~004 (4) + cns_001~007 (7) — BE API 완료, DB+FE 대기 |
+| **in_progress (BE 미구현)** | 4 | doc 1 + brd 1 + sys 2 |
+| **pending** | 5 | reg 이월 3개 + sys 푸시전송 1개 + home 1개 |
+| **TOTAL** | **37** | - |
+
+### BE API 누적 현황
+
+| 모듈 | 항목수 | 엔드포인트 | Controller | 신규 테이블 |
+|------|:---:|:---:|:---:|:---:|
+| cls_003~011 | 9 | 50 | 9 | 11 |
+| grd_001~004 | 4 | 13 | 2 | 2 |
+| cns_001~007 | 7 | 43 | 4 | 10 |
+| **합계** | **20** | **106** | **15** | **23** |
+
+## 다음 할 일 (우선순위)
+
+### Phase 2A: 수업관리 (cls) — BE 완료 ✓
+- [x] cls_003~011 BE API 전체 구현 완료 (50 endpoints)
+- [ ] DB 테이블 생성: 11개 (DBA 요청)
+- [ ] FE 페이지 구현
+
+### Phase 2B: 성적관리 (grd) — BE 완료 ✓
+- [x] grd_001 성적기준관리 BE API 구현 완료 (4 endpoints)
+- [x] grd_002~004 성적처리/성적조회 BE API 구현 완료 (9 endpoints)
+- [ ] DB 테이블 생성: tb_grade_standard, tb_student_grade (DBA 요청)
+- [ ] FE 페이지 구현
+
+### Phase 2C: 상담/평가관리 (cns) — BE 완료 ✓
+- [x] cns_001 상담기준관리 BE API 구현 완료 (11 endpoints)
+- [x] cns_002~004 상담관리/작성/조회 BE API 구현 완료 (14 endpoints)
+- [x] cns_005~007 평가기준/관리/결과 BE API 구현 완료 (18 endpoints)
+- [ ] DB 테이블 생성: 10개 (상담 5 + 평가 5) (DBA 요청)
+- [ ] FE 페이지 구현
+
+### Phase 2D: 기타 — 다음 진행
+1. 출력물관리(doc_001): 3개 화면 — contract 작성 + BE 구현 필요
+2. 게시판관리(brd_001): 2개 화면 — contract 작성 + BE 구현 필요
+3. 시스템관리 확장(sys_004~005): 접속/푸시 로그 — contract 작성 + BE 구현 필요
+4. 대시보드(home_001): 1개 화면 — contract 작성 + BE 구현 필요
+
+## 메모
+- **배포 목표**: 2026-04-24 (약 30일 남음)
+- **현황**: cls+grd+cns BE 완료 → Phase 2D 기타 모듈 BE 진행 필요
+- **전략**: contract → BE 구현 → DBA 테이블 생성 → FE 구현
+- **기술 스택**:
+  - BE: Spring Boot 3.2 + MyBatis + MariaDB
+  - FE: React 19 + TypeScript + TailwindCSS + Radix UI (admin)
