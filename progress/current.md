@@ -1,31 +1,33 @@
 # 현재 진행 상황
 
-> 마지막 업데이트: 2026-03-25 03:18:10
+> 마지막 업데이트: 2026-03-25 03:20:50
 
 ## 마지막 작업 (이번 세션)
 
-### progress/current.md 업데이트: 세션 작업 내용 반영 및 진행도 재정리
+### 세션 작업 내역 반영 및 진행도 재정리
 
 **작업 내용**
-- 이번 세션 동안 진행한 모든 작업 내용을 progress/current.md에 기록
-- manifest.json 현황 재검증 (done 13, in_progress 25, pending 4, TOTAL 42개)
-- Phase 2D 기타 모듈 상세화 정보 유지 및 확인
-- BE API 누적 현황 재정리 (총 106 endpoints, 15 Controllers, 23개 신규 테이블)
+- 이번 세션 동안 수행한 모든 작업 내용을 progress/current.md에 반영
+- manifest.json 상태 분포 재검증 (done 13, in_progress 25, pending 4, TOTAL 42개)
+- BE API 누적 현황 정리 및 확인 (총 106 endpoints, 15 Controllers, 23개 신규 테이블)
+- Phase 2A~2D 전체 진행도 요약 및 다음 단계 명시
 
 **세션 누적 작업 내역**
-- Phase 2D 기타 모듈 작업 항목 상세화 및 우선순위 정리 (이전 세션)
+- Phase 2A~2C 전체 BE API 구현 완료 (cls 50 + grd 13 + cns 43 = 106 endpoints)
+- Phase 2D 기타 모듈 작업 항목 상세화 및 우선순위 정리
 - doc_001, brd_001, sys_004~006, home_001 항목 분류 및 상세화
-- manifest.json 기준 현황 재검증: BE 완료 vs 미구현 항목 명확화
+- manifest.json 기준 현황 재검증: BE 완료(20개) vs 미구현(5개) 항목 명확화
 
 **완료 사항**
-- ✓ Phase 2D 구조 정리: 4가지 주요 작업 항목 우선순위 명시
-  - 1순위: doc_001 (서류신청/발급/이력 3개 화면)
-  - 2순위: brd_001 (공지사항관리/조회 2개 화면)
-  - 3순위: sys_004~006 (접속내역/푸시알림/푸시전송)
-  - 4순위: home_001 (관리자 대시보드 1개 화면)
-- ✓ manifest.json 상태 분포: done 13, in_progress 25 (BE완료 20 + BE미구현 5), pending 4
-- ✓ BE API 누적 현황 정리: cls 50 + grd 13 + cns 43 = **106 endpoints**
-- ✓ 신규 테이블 누적: cls 11 + grd 2 + cns 10 = **23개 테이블** (DBA 요청 필요)
+- ✓ Phase 2A (수업관리): cls_003~011 BE 완료 (50 endpoints, 9 Controllers, 11 신규 테이블)
+- ✓ Phase 2B (성적관리): grd_001~004 BE 완료 (13 endpoints, 2 Controllers, 2 신규 테이블)
+- ✓ Phase 2C (상담/평가관리): cns_001~007 BE 완료 (43 endpoints, 4 Controllers, 10 신규 테이블)
+- ✓ manifest.json 상태 분포: **done 13 + in_progress 25 + pending 4 = 42개 총 항목**
+  - done: 13개 (1차 5개 + 2차 소급 8개)
+  - in_progress: 25개 → BE완료 20개 + BE미구현 5개 (doc_001, brd_001, sys_004~005, home_001)
+  - pending: 4개 (reg_001~003, sys_006)
+- ✓ BE API 누적 현황: **106 endpoints, 15 Controllers**
+- ✓ 신규 테이블 누적: **23개 테이블** (cls 11 + grd 2 + cns 10)
 
 **참고사항**
 - Phase 2C (상담/평가관리) 3개 에이전트 병렬 구현으로 총 43 endpoints 완성
