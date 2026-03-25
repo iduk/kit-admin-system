@@ -1,17 +1,17 @@
 # 현재 진행 상황
 
-> 마지막 업데이트: 2026-03-25 (세션 abbcc0d6 — 세션 검증 완료 및 progress/current.md 최종 갱신)
+> 마지막 업데이트: 2026-03-25 (세션 595f80eb — Stop Hook 세션 검증 및 progress/current.md 갱신)
 
 ## 마지막 작업 (이번 세션)
 
-### Stop Hook 세션 검증 및 진행 현황 문서 최종 갱신
+### Stop Hook 세션 검증 및 진행 현황 문서 갱신
 
 **주요 작업 내용**
 - **세션 검증 (Stop Hook)**
-  - 세션 ID: abbcc0d6-53e1-4a15-b250-e92748b3a8d6
-  - 트랜스크립트 분석: 커밋 메시지 생성 작업 검증 (progress/current.md 갱신 다이프)
+  - 세션 ID: 595f80eb-b38b-42dd-a4b7-d9f3f8c006b2
+  - 트랜스크립트 분석: 커밋 메시지 생성 작업 및 설정 업데이트 검증
   - 마지막 어시스턴트 메시지: `WIP(progress): 세션 검증 완료 및 진행 현황 문서 갱신`
-  - progress/current.md 최종 업데이트 (상태 분포 및 작업 현황 정리)
+  - 작업 내용: .claude/settings.local.json (MariaDB MCP 추가) 및 progress/current.md 갱신
 
 - **manifest.json 상태 분포 확정** (2026-03-25)
   - **done**: 13개 항목 ✓
@@ -81,9 +81,14 @@
 
 ## 다음 할 일
 
+**현재 상태 (2026-03-25 기준)**
+- **BE API 개발**: 100% 완료 (129 endpoints, 20 Controllers 구현됨)
+- **DBA 테이블**: 대기 중 (27개 신규 테이블 DDL 생성 필요)
+- **FE 통합**: 미시작 (DBA 테이블 생성 후 진행 예정)
+
 ### 1단계: DBA 테이블 생성 (긴급 - 우선순위 최상) ⚠️
 
-**상태: 블로킹 - DDL 스크립트 배포 대기 (변동 없음)**
+**상태: 블로킹 - DDL 스크립트 배포 대기 (진행 없음)**
 
 27개 신규 테이블 DDL 생성 및 배포 필요 (domain/lesson.md 참고)
 - **현재 상태**: BE API 구현 완료 (129 endpoints) → DBA 테이블 생성 대기 중
