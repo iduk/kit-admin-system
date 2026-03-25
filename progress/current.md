@@ -1,27 +1,30 @@
 # 현재 진행 상황
 
-> 마지막 업데이트: 2026-03-26 (세션 9df46ff0 — 진행 현황 문서 갱신 및 상태 확인)
+> 마지막 업데이트: 2026-03-26 (세션 669e9362 — 커밋 메시지 생성 및 진행 현황 문서 갱신)
 
 ## 마지막 작업 (이번 세션)
 
-### 진행 현황 문서 갱신 및 상태 재검증
+### 커밋 메시지 생성 및 진행 현황 문서 최종 갱신
 
 **주요 작업 내용**
-- **progress/current.md 문서 갱신**
-  - '마지막 작업' 섹션 업데이트: 이번 세션 작업 내용 반영
-  - '다음 할 일' 섹션 정리: 남은 작업 항목 명확화
-  - manifest.json 상태 분포 현황 업데이트
+- **커밋 메시지 생성 (WIP commit)**
+  - 세션 ID: 669e9362-7b99-4018-b3d5-ba8d29a30218
+  - 요청: progress/current.md diff 기반 commit message 생성
+  - 생성된 메시지: `WIP(progress): 브랜치 병합 완료 및 진행 현황 문서 갱신`
 
-- **manifest.json 상태 분포 확인**
+- **manifest.json 현황 재검증** (2026-03-26)
   - **done**: 13개 항목 (1차 5개 + 2차 8개)
   - **in_progress**: 25개 항목 (BE API 129 endpoints, 20 Controllers)
   - **pending**: 4개 항목 (reg_001~003, sys_006)
   - **총계**: 42개 항목
 
-- **현황 최종 확인**
-  - Phase 2 BE API 구현 현황: **129 endpoints, 20 Controllers 완료** ✓
-  - DBA 테이블 생성 대기: 27개 신규 테이블
-  - Phase 2 전체 BE 구현 상태: 변동 없음 (이전 세션 이후 유지)
+- **Phase 2 BE API 구현 상태 최종 확인**
+  - **✓ Phase 2A (cls_003~011)**: 50 endpoints, 9 Controllers 완료
+  - **✓ Phase 2B (grd_001~004)**: 13 endpoints, 2 Controllers 완료
+  - **✓ Phase 2C (cns_001~007)**: 43 endpoints, 4 Controllers 완료
+  - **✓ Phase 2D 부분(doc_001, brd_001, sys_004~005, home_001)**: 23 endpoints, 5 Controllers 완료
+  - **누적**: 129 endpoints, 20 Controllers ✓
+  - **DBA 테이블 대기**: 27개 신규 테이블 (변동 없음)
 
 **현재 상태 분포 (42개 항목) — manifest.json 기준 (2026-03-26 재검증)**
 
@@ -65,11 +68,11 @@
 - 강사명 AES_DECRYPT(UNHEX(USER_NM_ENC), #{encryptionKey}) 패턴 적용
 - FE 연동 대기
 
-**다음 할 일**
+## 다음 할 일
 
 ### 1단계: DBA 테이블 생성 (긴급 - 우선순위 최상) ⚠️
 
-**상태: 블로킹 - DDL 스크립트 배포 대기**
+**상태: 블로킹 - DDL 스크립트 배포 대기 (변동 없음)**
 
 27개 신규 테이블 DDL 생성 및 배포 필요 (domain/lesson.md 참고)
 - **현재 상태**: BE API 구현 완료 (129 endpoints) → DBA 테이블 생성 대기 중
