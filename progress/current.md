@@ -1,23 +1,23 @@
 # 현재 진행 상황
 
-> 마지막 업데이트: 2026-03-25 (세션 595f80eb — Stop Hook 세션 검증 및 progress/current.md 갱신)
+> 마지막 업데이트: 2026-03-25 (세션 3ef2cbc4 — Stop Hook 세션 검증 및 progress/current.md 최종 갱신)
 
 ## 마지막 작업 (이번 세션)
 
-### Stop Hook 세션 검증 및 진행 현황 문서 갱신
+### Stop Hook 세션 검증 및 진행 현황 문서 최종 갱신
 
 **주요 작업 내용**
 - **세션 검증 (Stop Hook)**
-  - 세션 ID: 595f80eb-b38b-42dd-a4b7-d9f3f8c006b2
-  - 트랜스크립트 분석: 커밋 메시지 생성 작업 및 설정 업데이트 검증
+  - 세션 ID: 3ef2cbc4-8526-464f-b852-8fe2a10be4f8
+  - 트랜스크립트 분석: 커밋 메시지 생성 작업 검증
   - 마지막 어시스턴트 메시지: `WIP(progress): 세션 검증 완료 및 진행 현황 문서 갱신`
-  - 작업 내용: .claude/settings.local.json (MariaDB MCP 추가) 및 progress/current.md 갱신
+  - 작업 내용: .claude/settings.local.json (MariaDB MCP mcp__mariadb__mysql_query 추가) 및 progress/current.md 최종 갱신
 
-- **manifest.json 상태 분포 확정** (2026-03-25)
+- **manifest.json 상태 분포 최종 확정** (2026-03-25)
   - **done**: 13개 항목 ✓
     - 1차 배포 5개: adm_001, pay_001, sys_001, portal_001, batch_001
     - 2차 완료 8개: usr_001~003, stu_001~003, cls_001~002
-  - **in_progress**: 25개 항목 (BE API 129 endpoints 구현 완료)
+  - **in_progress**: 25개 항목 (BE API 129 endpoints 구현 완료 ✓)
     - **✓ Phase 2A (cls_003~011)**: 50 endpoints, 9 Controllers (신규 TB: 11개)
     - **✓ Phase 2B (grd_001~004)**: 13 endpoints, 2 Controllers (신규 TB: 2개)
     - **✓ Phase 2C (cns_001~007)**: 43 endpoints, 4 Controllers (신규 TB: 10개)
@@ -26,6 +26,7 @@
     - **✓ Phase 2D 부분 (sys_004~005)**: 2 endpoints, 2 Controllers (신규 TB: 2개)
     - **✓ Phase 2D 부분 (home_001)**: 3 endpoints, 1 Controller (신규 TB 없음)
   - **pending**: 4개 항목 (reg_001~003, sys_006)
+  - **총계**: 42개 항목
   - **총계**: 42개 항목
 
 **manifest.json 상태 분포 최종 확정 (2026-03-25)**
