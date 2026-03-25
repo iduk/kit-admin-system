@@ -1,6 +1,6 @@
 # 현재 진행 상황
 
-> 마지막 업데이트: 2026-03-25 (세션 95fb9487 — 세션 검증 완료 및 진행 현황 문서 최종 갱신)
+> 마지막 업데이트: 2026-03-25 (세션 f8e6cd89 — Stop Hook 세션 검증 및 progress/current.md 갱신 완료)
 
 ## 마지막 작업 (이번 세션)
 
@@ -14,27 +14,28 @@
   - manifest.json 상태 분포 최종 확인
 
 - **manifest.json 현황 확정** (2026-03-25)
-  - **done**: 13개 항목
+  - **done**: 13개 항목 ✓
     - 1차 배포 5개: adm_001, pay_001, sys_001, portal_001, batch_001
     - 2차 완료 8개: usr_001~003, stu_001~003, cls_001~002
-  - **in_progress**: 25개 항목 (BE API 129 endpoints, 20 Controllers)
-    - **✓ Phase 2A (cls_003~011)**: 50 endpoints, 9 Controllers (TB: 11개)
-    - **✓ Phase 2B (grd_001~004)**: 13 endpoints, 2 Controllers (TB: 2개)
-    - **✓ Phase 2C (cns_001~007)**: 43 endpoints, 4 Controllers (TB: 10개)
-    - **✓ Phase 2D 부분 (doc_001)**: 11 endpoints, 1 Controller (TB: 0개 — 기존 활용)
-    - **✓ Phase 2D 부분 (brd_001)**: 7 endpoints, 1 Controller (TB: 2개)
-    - **✓ Phase 2D 부분 (sys_004~005)**: 2 endpoints, 2 Controllers (TB: 2개)
-    - **✓ Phase 2D 부분 (home_001)**: 3 endpoints, 1 Controller (TB: 0개 — 집계)
+  - **in_progress**: 25개 항목 (BE API 129 endpoints 구현 완료)
+    - **✓ Phase 2A (cls_003~011)**: 50 endpoints, 9 Controllers (신규 TB: 11개)
+    - **✓ Phase 2B (grd_001~004)**: 13 endpoints, 2 Controllers (신규 TB: 2개)
+    - **✓ Phase 2C (cns_001~007)**: 43 endpoints, 4 Controllers (신규 TB: 10개)
+    - **✓ Phase 2D 부분 (doc_001)**: 11 endpoints, 1 Controller (기존 TB 활용)
+    - **✓ Phase 2D 부분 (brd_001)**: 7 endpoints, 1 Controller (신규 TB: 2개)
+    - **✓ Phase 2D 부분 (sys_004~005)**: 2 endpoints, 2 Controllers (신규 TB: 2개)
+    - **✓ Phase 2D 부분 (home_001)**: 3 endpoints, 1 Controller (신규 TB 없음)
   - **pending**: 4개 항목 (reg_001~003, sys_006)
   - **총계**: 42개 항목
 
-- **Phase 2 BE API 구현 상태 최종 확인**
-  - **✓ Phase 2A (cls_003~011)**: 50 endpoints, 9 Controllers ✓
-  - **✓ Phase 2B (grd_001~004)**: 13 endpoints, 2 Controllers ✓
-  - **✓ Phase 2C (cns_001~007)**: 43 endpoints, 4 Controllers ✓
-  - **✓ Phase 2D 부분(doc_001, brd_001, sys_004~005, home_001)**: 23 endpoints, 5 Controllers ✓
-  - **누적**: 129 endpoints, 20 Controllers ✓
-  - **신규 테이블 대기**: 27개 (DDL 배포 필요)
+**manifest.json 상태 분포 정리 (2026-03-25 확정)**
+
+| 상태 | 항목수 | 상세 |
+|------|:---:|---|
+| **done** | 13 | 1차 배포 5개 + 2차 완료 8개 |
+| **in_progress** | 25 | **BE API 129 endpoints 구현 완료** (20 Controllers, 27개 신규 테이블 대기) |
+| **pending** | 4 | reg_001~003 + sys_006 |
+| **TOTAL** | **42** | — |
 
 **현재 상태 분포 (42개 항목) — manifest.json 기준 (2026-03-26 재검증)**
 
