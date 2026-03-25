@@ -1,33 +1,34 @@
 # 현재 진행 상황
 
-> 마지막 업데이트: 2026-03-26 (세션 acafebae — 커밋 메시지 작성 및 진행 현황 문서 최종 갱신)
+> 마지막 업데이트: 2026-03-26 (세션 9df46ff0 — 진행 현황 문서 갱신 및 상태 확인)
 
 ## 마지막 작업 (이번 세션)
 
-### 브랜치 병합 및 Git 히스토리 정리 완료
+### 진행 현황 문서 갱신 및 상태 재검증
 
 **주요 작업 내용**
-- **Feature 브랜치 병합 처리**
-  - `feature/claude2` → `feature/claude-2nd` 병합 완료
-  - 병합 전략: `-X theirs` 옵션으로 feature/claude2 우선 적용
-  - 충돌 해결 및 clean merge 완료
+- **progress/current.md 문서 갱신**
+  - '마지막 작업' 섹션 업데이트: 이번 세션 작업 내용 반영
+  - '다음 할 일' 섹션 정리: 남은 작업 항목 명확화
+  - manifest.json 상태 분포 현황 업데이트
 
-- **커밋 메시지 작성**
-  - 세션별 작업 내용 정리 및 WIP 커밋 메시지 생성
-  - 브랜치 병합 및 인프라 정비 내용 문서화
+- **manifest.json 상태 분포 확인**
+  - **done**: 13개 항목 (1차 5개 + 2차 8개)
+  - **in_progress**: 25개 항목 (BE API 129 endpoints, 20 Controllers)
+  - **pending**: 4개 항목 (reg_001~003, sys_006)
+  - **총계**: 42개 항목
 
 - **현황 최종 확인**
-  - manifest.json 상태 분포 재검증: **done 13개 / in_progress 25개 / pending 4개**
   - Phase 2 BE API 구현 현황: **129 endpoints, 20 Controllers 완료** ✓
   - DBA 테이블 생성 대기: 27개 신규 테이블
   - Phase 2 전체 BE 구현 상태: 변동 없음 (이전 세션 이후 유지)
 
-**현재 상태 분포 (42개 항목) — manifest.json 기준 (2026-03-26 확인)**
+**현재 상태 분포 (42개 항목) — manifest.json 기준 (2026-03-26 재검증)**
 
 | 상태 | 항목수 | 세부 내용 |
 |------|--------|----------|
 | **done** | 13 | 1차 배포 5개 (adm, pay, sys_001, portal, batch) + 2차 완료 8개 (usr_001~003, stu_001~003, cls_001~002) |
-| **in_progress** | 25 | **BE API 129 endpoints 구현 완료 ✓**: cls_003~011 (50), grd_001~004 (13), cns_001~007 (43), doc_001 (11), brd_001 (7), sys_004~005 (2), home_001 (3) |
+| **in_progress** | 25 | **BE API 129 endpoints 구현 완료 ✓**: cls_003~011 (9 모듈, 50 endpoints), grd_001~004 (4 모듈, 13 endpoints), cns_001~007 (7 모듈, 43 endpoints), doc_001 (11 endpoints), brd_001 (7 endpoints), sys_004~005 (2 endpoints), home_001 (3 endpoints) |
 | **pending** | 4 | reg_001~003 (등록관리 이월 3개), sys_006 (푸시전송 1개) |
 | **TOTAL** | **42** | — |
 
@@ -68,11 +69,12 @@
 
 ### 1단계: DBA 테이블 생성 (긴급 - 우선순위 최상) ⚠️
 
-**상태: 블로킹 - DDL 스크립트 작성 필요**
+**상태: 블로킹 - DDL 스크립트 배포 대기**
 
 27개 신규 테이블 DDL 생성 및 배포 필요 (domain/lesson.md 참고)
-- 현재 상태: BE API 구현 완료 → DBA 테이블 대기 중
-- 예상 완료 시간: DBA 확인 후 배포
+- **현재 상태**: BE API 구현 완료 (129 endpoints) → DBA 테이블 생성 대기 중
+- **블로킹 원인**: FE-BE 통합 테스트가 신규 테이블 생성에 의존
+- **예상 완료 시간**: DBA 팀 협력 시 당일 완료 가능
 
 | 모듈 | 테이블 수 | 테이블 목록 |
 |------|:---:|---|
