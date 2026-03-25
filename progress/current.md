@@ -244,11 +244,11 @@
 
 | 상태 | 항목수 | 세부 내용 |
 |------|--------|----------|
-| **done** | 13 | 1차 5개 + 2차 8개 (usr 3, stu 3, cls 2) |
+| **done** | 13 | 1차 5개 (adm, pay, sys_001, portal, batch) + 2차 8개 (usr 3, stu 3, cls 2) |
 | **in_progress (BE 완료)** | 20 | cls_003~011 (9) + grd_001~004 (4) + cns_001~007 (7) — BE API 완료, DB+FE 대기 |
-| **in_progress (BE 미구현)** | 4 | doc 1 + brd 1 + sys 2 |
-| **pending** | 5 | reg 이월 3개 + sys 푸시전송 1개 + home 1개 |
-| **TOTAL** | **37** | - |
+| **in_progress (BE 미구현)** | 4 | doc_001 (1) + brd_001 (1) + sys_004~005 (2) |
+| **pending** | 4 | reg_001~003 (등록관리 이월 3개) + sys_006 (푸시전송 1개) |
+| **TOTAL** | **41** | - |
 
 ### BE API 누적 현황
 
