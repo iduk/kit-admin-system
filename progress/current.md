@@ -1,24 +1,18 @@
 # 현재 진행 상황
 
-> 마지막 업데이트: 2026-03-25 22:30
+> 마지막 업데이트: 2026-03-25 03:01
 
 ## 마지막 작업 (이번 세션)
 
-### kit-backend-admin 저장소 커밋 완료
+### .claude/settings.local.json에 git commit 명령 추가
 
 **작업 내용**
-- cns_001~007 평가기준/상담관리/작성/조회/평가기준/관리/결과 BE API 구현 완료 (전세션)
-- kit-backend-admin 저장소에 cns 모듈 전체 코드 커밋 완료
-- 파일 변경 사항:
-  - 11개 Controller 파일 수정/신규 (CounselStandardController, CounselController, EvalStandardController, EvalController 등)
-  - 11개 Service 파일 수정/신규
-  - 11개 Mapper 파일 수정/신규
-  - 30+개 DTO 파일 신규
-  - ErrorCode.java 확장 (CNS_001~011 오류코드 추가)
+- `.claude/settings.local.json` 파일에 초기 커밋용 git command 추가
+- WIP(settings): allow git commit command in local settings
 
 **다음 단계**
-- kit-workspace 저장소 git 초기화 여부 확인 필요
-- kit-backend-admin 커밋이 완료되었으므로, 필요시 kit-workspace에 대한 git 설정 검토
+- kit-workspace git 저장소 초기 커밋 수행
+- manifest.json 상태 검증 및 FE 페이지 개발 준비
 
 ---
 
@@ -255,6 +249,29 @@
 | grd_001~004 | 4 | 13 | 2 | 2 |
 | cns_001~007 | 7 | 43 | 4 | 10 |
 | **합계** | **20** | **106** | **15** | **23** |
+
+## 현재 상태 분석 (manifest.json 기준)
+
+| 상태 | 항목수 | 모듈 |
+|------|:---:|---|
+| **done** | 10 | adm_001, pay_001, sys_001, portal_001, batch_001 + usr_001~003, stu_001~003, cls_001~002 |
+| **in_progress** | 23 | cls_003~011 (9), grd_001~004 (4), cns_001~007 (7), doc_001 (1), brd_001 (1), home_001 (1), sys_004~005 (2) |
+| **pending** | 3 | reg_001~003 (등록관리 이월) |
+| **TOTAL** | **36** | - |
+
+**BE API 완료 현황 (in_progress 중)**
+- cls_003~011: 50 endpoints, 9 Controllers, 11 신규 테이블 ✓
+- grd_001~004: 13 endpoints, 2 Controllers, 2 신규 테이블 ✓
+- cns_001~007: 43 endpoints, 4 Controllers, 10 신규 테이블 ✓
+- **소계**: 106 endpoints, 15 Controllers, 23 신규 테이블
+
+**미구현 항목**
+- doc_001: contract 미작성, BE 미구현 (3 endpoints)
+- brd_001: contract 미작성, BE 미구현 (추정 4~5 endpoints)
+- sys_004~005: contract 미작성, BE 미구현 (추정 4~6 endpoints)
+- home_001: contract 미작성, BE 미구현 (대시보드)
+
+---
 
 ## 다음 할 일 (우선순위)
 
