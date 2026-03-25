@@ -31,7 +31,15 @@
       "Bash(cd /Users/duki/Documents/WORK/repo/kit-backend-admin && ./mvnw compile -q 2>&1 | tail -40)",
       "Bash(cd /Users/duki/Documents/WORK/repo/kit-backend-admin && ./gradlew compileJava 2>&1 | tail -50)",
       "Bash(find /Users/duki/Documents/WORK/repo/kit-backend-admin/src/main/java/com/kit/admin/print -type f | sort\nfind /Users/duki/Documents/WORK/repo/kit-backend-admin/src/main/resources/mapper/print -type f | sort)",
-      "Bash(cd /Users/duki/Documents/WORK/repo/kit-backend-admin && ./gradlew compileJava 2>&1 | tail -5)"
+      "Bash(cd /Users/duki/Documents/WORK/repo/kit-backend-admin && ./gradlew compileJava 2>&1 | tail -5)",
+      "Bash(for repo in kit-backend-admin kit-backend-api kit-backend-batch)",
+      "Bash(do echo '=== $repo ===')",
+      "Read(//Users/duki/Documents/WORK/repo/$repo/**)",
+      "Bash(done)",
+      "Bash(cd /Users/duki/Documents/WORK/repo/kit-backend-admin && claude mcp add mariadb -e MYSQL_HOST=\"13.124.193.46\" -e MYSQL_PORT=\"13306\" -e MYSQL_USER=\"kit_dev\" -e MYSQL_PASS='&kit&1Q@' -e MYSQL_DB=\"kit_dev\" -e ALLOW_INSERT_OPERATION=\"false\" -e ALLOW_UPDATE_OPERATION=\"false\" -e ALLOW_DELETE_OPERATION=\"false\" -- npx -y @benborla29/mcp-server-mysql)",
+      "Bash(cd /Users/duki/Documents/WORK/repo/kit-backend-api && claude mcp add mariadb -e MYSQL_HOST=\"13.124.193.46\" -e MYSQL_PORT=\"13306\" -e MYSQL_USER=\"kit_dev\" -e MYSQL_PASS='&kit&1Q@' -e MYSQL_DB=\"kit_dev\" -e ALLOW_INSERT_OPERATION=\"false\" -e ALLOW_UPDATE_OPERATION=\"false\" -e ALLOW_DELETE_OPERATION=\"false\" -- npx -y @benborla29/mcp-server-mysql)",
+      "Bash(cd /Users/duki/Documents/WORK/repo/kit-backend-batch && claude mcp add mariadb -e MYSQL_HOST=\"13.124.193.46\" -e MYSQL_PORT=\"13306\" -e MYSQL_USER=\"kit_dev\" -e MYSQL_PASS='&kit&1Q@' -e MYSQL_DB=\"kit_dev\" -e ALLOW_INSERT_OPERATION=\"false\" -e ALLOW_UPDATE_OPERATION=\"false\" -e ALLOW_DELETE_OPERATION=\"false\" -- npx -y @benborla29/mcp-server-mysql)",
+      "Bash(claude mcp add mariadb -e MYSQL_HOST=\"13.124.193.46\" -e MYSQL_PORT=\"13306\" -e MYSQL_USER=\"kit_dev\" -e MYSQL_PASS='&kit&1Q@' -e MYSQL_DB=\"kit_dev\" -e ALLOW_INSERT_OPERATION=\"false\" -e ALLOW_UPDATE_OPERATION=\"false\" -e ALLOW_DELETE_OPERATION=\"false\" -- npx -y @benborla29/mcp-server-mysql)"
     ]
   }
 }
