@@ -1,27 +1,29 @@
 # 현재 진행 상황
 
-> 마지막 업데이트: 2026-03-25 03:02:43
+> 마지막 업데이트: 2026-03-25 03:03:13
 
 ## 마지막 작업 (이번 세션)
 
-### 상태 추적 업데이트 — sys_006 추가 및 총계 조정
+### Phase 2D 기타 모듈 작업 항목 상세화 및 다음 단계 정리
 
 **작업 내용**
-- manifest.json의 sys_006(푸시전송) 항목 상태 확인
-- progress/current.md "현재 상태 분석" 섹션 업데이트
-- pending 항목에 sys_006 추가 반영 (reg_001~003 + sys_006)
-- 전체 항목 총수 조정: 36 → 37개
+- progress/current.md 파일의 Phase 2D 섹션 상세화
+- 기타 미구현 모듈(doc_001, brd_001, sys_004~006, home_001)의 작업 범위 명시
+- Phase 2D 총 4개 항목, 예상 10~15개 endpoints, 신규 테이블 3~4개 추정
+- manifest.json 기준 현황 재검증 (done 13, in_progress 25, pending 4, TOTAL 42개)
 
 **완료 사항**
-- ✓ sys_006(푸시전송)을 pending 항목으로 정식 등재
-- ✓ pending 항목 4개 명시: reg_001~003 (등록관리 이월) + sys_006 (푸시전송)
-- ✓ 전체 TOTAL: 37개 항목
-- ✓ in_progress 항목 상세 분류 재확인
-- ✓ 최종 커밋: `WIP(progress): update status tracking with sys_006 and revised totals`
+- ✓ Phase 2D 구조 정리: 4가지 주요 작업 항목 우선순위 명시
+- ✓ doc_001: 3개 화면 (서류신청, 서류발급, 발급이력) + 예상 3~4 endpoints
+- ✓ brd_001: 2개 화면 (공지사항관리, 공지사항조회) + 예상 4~5 endpoints
+- ✓ sys_004~006: 3개 항목 (접속업무내역, 푸시알림내역, 푸시전송)
+- ✓ home_001: 1개 화면 (관리자 대시보드)
+- ✓ manifest.json 기준 현황 재확인: BE 완료 vs 미구현 항목 명확화
+- ✓ 최종 커밋: `WIP(progress): Phase 2D 기타 모듈 작업 항목 상세화 및 다음 단계 정리`
 
 **참고사항**
-- manifest.json 기준 현황 타임스탬프 추가 (2026-03-25 03:02)
-- 다음 세션: Phase 2D 기타 모듈(doc_001, brd_001, sys_004~005, home_001) BE 구현 착수 필요
+- Phase 2D 작업 예상 소요 기간: 7~10일 (contract + BE + DB + FE)
+- 배포 목표까지 약 30일 남음 (2026-04-24)
 
 ---
 
