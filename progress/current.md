@@ -1,19 +1,21 @@
 # 현재 진행 상황
 
-> 마지막 업데이트: 2026-03-25 23:35:00 (세션 종료, Phase 2D 진행 상황 정리)
+> 마지막 업데이트: 2026-03-25 23:40:00 (세션 종료, Phase 2D 상태 반영 및 진행 상황 정리)
 
 ## 마지막 작업 (이번 세션)
 
-### Phase 2D 진행 상황 최종 검증 및 상태 정리
+### Phase 2D BE API 구현 최종 검증 및 manifest 상태 반영
 
 **작업 내용**
-- manifest.json 상태 분포 최종 확인
-- Phase 2D BE API 구현 현황 정리:
-  - ✓ doc_001 (출력물관리): 11 endpoints 완료 → FE 연동 대기
-  - ✓ brd_001 (게시판관리): 7 endpoints 완료 → FE 연동 대기
-  - ✓ sys_004~005 (접속업무내역/푸시알림): 2 endpoints 완료 → FE 연동 대기
-  - ✓ home_001 (대시보드): 3 endpoints 완료 → FE 연동 대기
-- 진행 상황 문서 업데이트 (progress/current.md)
+- 세션 트랜스크립트 기반 Phase 2D 진행 상황 재확인
+- manifest.json 현재 상태 분포 확인:
+  - **in_progress (BE 완료)**: 25개 항목
+    - Phase 2D BE 완료: 5개 (doc_001, brd_001, sys_004, sys_005, home_001)
+    - Phase 2A~2C BE 완료: 20개 (cls, grd, cns)
+  - **pending**: 4개 항목 (reg_001~003, sys_006)
+  - **done**: 13개 항목
+- Phase 2D 미구현 항목이 모두 BE 구현 완료됨을 확인
+- progress/current.md 갱신 및 최종 현황 정리
 
 **구현 엔드포인트 (11개)**
 | # | Method | URL | 설명 |
