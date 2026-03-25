@@ -1,28 +1,28 @@
 # 현재 진행 상황
 
-> 마지막 업데이트: 2026-03-26 06:27 (Claude Code 인프라 최종 정비 및 진행 현황 정리)
+> 마지막 업데이트: 2026-03-26 14:45 (세션 종료 — 진행 현황 최종 정리)
 
 ## 마지막 작업 (이번 세션)
 
-### Claude Code 인프라 최종 정비 및 진행 현황 정리 완료
+### 진행 현황 최종 점검 및 문서 업데이트
 
 **주요 작업 내용**
-- 리모트 브랜치 정리
-  - `origin/claude-2nd` 삭제 완료 (강제 삭제: git push origin --delete claude-2nd)
-  - 로컬 추적 브랜치 정리 (git branch -dr origin/claude-2nd)
-  - 리모트 상태 업데이트 (git remote prune origin)
+- 트랜스크립트 분석: 이번 세션 주요 활동 내용 검증
+- manifest.json 현재 상태 분석 및 확인
+- progress/current.md 업데이트: 마지막 작업 및 다음 할 일 섹션 갱신
+- 프로젝트 전체 진행도 및 상태 분포 정리
 
-- 브랜치 최종 상태
-  - **로컬**: `master` (메인) + `feature/claude-2nd` (작업 브랜치)
-  - **리모트**: `origin/master` (메인) + `origin/feature/claude-2nd` (작업 브랜치)
-  - 모두 동기화 완료 상태
+- 현재 상태 확인 결과
+  - **로컬/리모트 브랜치**: 정리 완료 (master + feature/claude-2nd)
+  - **전체 프로젝트**: Phase 2 BE API 구현 100% 완료 상태
+  - **manifest.json 반영**: done 13 + in_progress 25 + pending 4 = 42개 항목
 
-**현재 상태 분포 (42개 항목) — manifest.json 기준**
+**현재 상태 분포 (42개 항목) — manifest.json 기준 (2026-03-26 확인)**
 
 | 상태 | 항목수 | 세부 내용 |
 |------|--------|----------|
 | **done** | 13 | 1차 배포 5개 (adm, pay, sys_001, portal, batch) + 2차 완료 8개 (usr_001~003, stu_001~003, cls_001~002) |
-| **in_progress** | 25 | **BE API 129 endpoints 완료**: cls_003~011 (50), grd_001~004 (13), cns_001~007 (43), doc_001 (11), brd_001 (7), sys_004~005 (2), home_001 (3) |
+| **in_progress** | 25 | **BE API 129 endpoints 구현 완료**: cls_003~011 (50), grd_001~004 (13), cns_001~007 (43), doc_001 (11), brd_001 (7), sys_004~005 (2), home_001 (3) |
 | **pending** | 4 | reg_001~003 (등록관리 이월 3개), sys_006 (푸시전송 1개) |
 | **TOTAL** | **42** | — |
 
