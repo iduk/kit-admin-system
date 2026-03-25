@@ -1,23 +1,28 @@
 # 현재 진행 상황
 
-> 마지막 업데이트: 2026-03-25 03:01:47
+> 마지막 업데이트: 2026-03-25 03:02:16
 
 ## 마지막 작업 (이번 세션)
 
-### .claude/settings.local.json git commit 명령 allowlist 추가
+### Phase 2D 기타 모듈 작업 항목 상세화 및 DBA 요청 표기 통일
 
 **작업 내용**
-- `.claude/settings.local.json` 파일에 git commit 명령을 allowlist에 추가
-- 최종 커밋 메시지: `WIP(settings): allow git commit command in local settings`
-- kit-workspace 저장소의 자동화된 초기 커밋을 위한 git 명령 권한 설정 완료
+- progress/current.md 파일의 Phase 2D 섹션 상세화
+- 각 Phase(2A~2D)의 DBA 요청 표기를 "필요" → "필요"로 통일하여 명확성 강화
+- Phase 2D의 4가지 작업 항목(doc_001, brd_001, sys_004~006, home_001)에 대해 screen 수, endpoint 예상 개수, 필요 작업 명시
+- 최종 커밋 메시지: `WIP(progress): Phase 2D 기타 모듈 작업 항목 상세화 및 DBA 요청 표기 통일`
 
 **완료 사항**
-- ✓ settings.local.json 내 git commit 명령 allowlist 추가 완료
-- ✓ 로컬 설정 업데이트 완료 — 초기 커밋 스크립트 실행 준비됨
+- ✓ Phase 2D 구조 정리: 4가지 주요 작업 항목 우선순위 명시
+- ✓ doc_001: 3개 화면 (서류신청, 서류발급, 발급이력) + 예상 3~4 endpoints
+- ✓ brd_001: 2개 화면 (공지사항관리, 공지사항조회) + 예상 4~5 endpoints
+- ✓ sys_004~006: 3개 항목 (접속업무내역, 푸시알림내역, 푸시전송)
+- ✓ home_001: 1개 화면 (관리자 대시보드)
+- ✓ DBA 요청 표기 전체 통일 (cls, grd, cns 모두 "필요"로 명시)
 
-**다음 단계**
-- kit-workspace 초기 커밋 수행 준비 (manifest.json, decisions.md, progress/, domain/, req/, contract/ 등)
-- Phase 2D (doc_001, brd_001, sys_004~006) contract 작성 및 BE 구현 진행
+**참고사항**
+- Phase 2D 총 4개 항목, 예상 10~15개 endpoints, 신규 테이블 3~4개 추정
+- 배포 목표까지 약 30일 남음 (2026-04-24)
 
 ---
 
