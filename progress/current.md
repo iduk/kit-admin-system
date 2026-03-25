@@ -82,9 +82,18 @@
 ## 다음 할 일
 
 **현재 상태 (2026-03-25 기준)**
-- **BE API 개발**: 100% 완료 (129 endpoints, 20 Controllers 구현됨)
-- **DBA 테이블**: 대기 중 (27개 신규 테이블 DDL 생성 필요)
-- **FE 통합**: 미시작 (DBA 테이블 생성 후 진행 예정)
+- **BE API 개발**: 100% 완료 (129 endpoints, 20 Controllers 구현됨) ✓
+- **DBA 테이블**: 대기 중 (27개 신규 테이블 DDL 생성 필요) ⚠️
+- **FE 통합**: 미시작 (DBA 테이블 생성 후 진행 예정) ⏳
+
+**manifest.json 현재 상태 분포 (2026-03-25 확정)**
+
+| 상태 | 항목수 | 세부 내용 | 진행률 |
+|------|:---:|----------|:---:|
+| **done** | 13 | 1차 배포 5개 (adm, pay, sys_001, portal, batch) + 2차 완료 8개 (usr_001~003, stu_001~003, cls_001~002) | ✓ 100% |
+| **in_progress** | 25 | **BE API 129 endpoints 완료 ✓** (20 Controllers) — DBA 테이블 생성 대기 중 (27개) | ⚠️ 90% |
+| **pending** | 4 | reg_001~003 (등록관리 이월 3개) + sys_006 (푸시전송 1개) | ⏳ 대기 |
+| **TOTAL** | **42** | — | — |
 
 ### 1단계: DBA 테이블 생성 (긴급 - 우선순위 최상) ⚠️
 
@@ -428,10 +437,25 @@
 - [x] sys_004~005 (2 endpoints) → 신규 테이블 2개 대기
 - [x] home_001 (3 endpoints) → 신규 테이블 없음
 
-## 메모
+## 현황 요약 (2026-03-25 최종)
+
+### 완료된 작업
+- ✓ **Phase 2 BE API 전체 완료** (129 endpoints, 20 Controllers)
+  - cls_003~011: 50 endpoints, 9 Controllers, 11개 테이블 설계
+  - grd_001~004: 13 endpoints, 2 Controllers, 2개 테이블 설계
+  - cns_001~007: 43 endpoints, 4 Controllers, 10개 테이블 설계
+  - doc_001, brd_001, sys_004~005, home_001: 23 endpoints, 5 Controllers, 4개 테이블 설계
+
+### 현재 상태
+- ⚠️ **27개 신규 테이블 DDL 생성 대기** (DBA 팀과 협력 필요)
+- ⏳ **FE 통합 테스트** (DBA 테이블 생성 후 착수)
+- ⏳ **4개 pending 항목** (reg_001~003, sys_006) 준비 중
+
+### 일정 및 목표
 - **배포 목표**: 2026-04-24 (약 30일 남음)
-- **현황**: 2차 개발 BE API 전체 완료 (129 endpoints) → FE 구현 단계
-- **전략**: DBA 테이블 생성 → FE 구현 → 통합 테스트
-- **기술 스택**:
-  - BE: Spring Boot 3.2 + MyBatis + MariaDB
-  - FE: React 19 + TypeScript + TailwindCSS + Radix UI (admin)
+- **현황**: 2차 개발 BE API 전체 완료 (129 endpoints) → DBA 테이블 생성 → FE 구현 단계
+- **전략**: DBA 테이블 생성 (당일) → FE 구현 (20일) → 통합 테스트 & 버그 수정 (10일)
+
+### 기술 스택
+- **BE**: Spring Boot 3.2 + MyBatis + MariaDB
+- **FE**: React 19 + TypeScript + TailwindCSS + Radix UI (admin)
