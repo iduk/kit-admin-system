@@ -1,21 +1,31 @@
 # 현재 진행 상황
 
-> 마지막 업데이트: 2026-03-25 06:20:00 (세션 종료 검증, Phase 2D BE API 최종 상태 반영)
+> 마지막 업데이트: 2026-03-25 (세션 종료, 머지 완료)
 
 ## 마지막 작업 (이번 세션)
 
-### Phase 2D BE API 최종 검증 및 manifest 상태 정보 확인
+### Claude Code 인프라 & BE 비즈니스 API 통합 완료
 
 **작업 내용**
-- 세션 트랜스크립트 및 코드 기반 Phase 2D BE API 구현 상태 최종 검증
-- manifest.json 현재 상태 분포 현황 파악:
-  - **done**: 13개 항목 (입학관리, 등록/납부, 시스템기본, 포털, 배치 + 사용자관리, 학생관리, 수업관리1~2)
+- `claude-2nd` 브랜치 (비즈니스 API 129 endpoints) ← `feature/claude2` 브랜치 (Claude Code 인프라) 머지 완료
+- 머지 커밋: `2e10d49` (충돌 없음)
+- **추가 파일**: 23개 (+1,641 lines)
+  - Claude Code agents (7개) + skills (6개) + commands (3개) 통합
+  - `.claude/` 디렉토리 구조 (agents, skills, commands, projects) 완성
+
+**통합 결과 검증**
+- manifest.json 현재 상태 분포 확인:
+  - **done**: 13개 항목
+    - 1차 배포 완료 (5개): adm, pay, sys_001, portal, batch
+    - 2차 진행 중 완료 (8개): usr_001~003, stu_001~003, cls_001~002
   - **in_progress**: 25개 항목
-    - **BE 완료 5개**: doc_001 (출력물관리), brd_001 (게시판관리), sys_004 (접속업무내역), sys_005 (푸시알림), home_001 (대시보드)
-    - **BE 완료 20개**: cls_003~011 (수업관리 9), grd_001~004 (성적관리 4), cns_001~007 (상담/평가 7)
-  - **pending**: 4개 항목 (reg_001~003 등록관리 이월, sys_006 푸시전송)
-- Phase 2D/2A~2C 전체 BE API 구현 현황 정리
-- 신규 테이블 생성 필요 목록 재확인 (27개)
+    - **Phase 2A~2D BE API 완료 25개**: cls_003~011 (9) + grd_001~004 (4) + cns_001~007 (7) + doc_001 (1) + brd_001 (1) + sys_004~005 (2) + home_001 (1)
+    - **엔드포인트 분포**: cls 50 + grd 13 + cns 43 + doc 11 + brd 7 + sys 2 + home 3 = **129 endpoints**
+  - **pending**: 4개 항목
+    - reg_001~003: 등록관리 (이월 항목)
+    - sys_006: 푸시전송 (기획 단계)
+- BE API 전체 누적: **129 endpoints, 20 Controllers, 27개 신규 테이블**
+- **Phase 2 BE 구현 100% 완료** ✓
 
 **구현 엔드포인트 (11개)**
 | # | Method | URL | 설명 |
@@ -333,19 +343,34 @@
 
 ## 다음 할 일 (우선순위)
 
-### Phase 2 BE — 전체 완료 ✓
-- [x] cls_003~011 (50 endpoints)
-- [x] grd_001~004 (13 endpoints)
-- [x] cns_001~007 (43 endpoints)
-- [x] doc_001 (11 endpoints)
-- [x] brd_001 (7 endpoints)
-- [x] sys_004~005 (2 endpoints)
-- [x] home_001 (3 endpoints)
+### 1단계: DBA 테이블 생성 (긴급)
+27개 신규 테이블 DDL 생성 필요 (Domain/lesson.md 참고)
+- **cls_003~011** (11개): class_cancel, lecture, enrollment_info, enrollment_schedule, instructor_assign, grade_manager, student_enrollment, attendance, instructor_fee_standard, instructor_fee, syllabus
+- **grd_001~004** (2개): grade_standard, student_grade
+- **cns_001~007** (10개): counsel_standard, counsel_item, counsel_standard_item, counsel_record, counsel_record_item, eval_standard, eval_item, eval_standard_item, eval_record, eval_record_item
+- **doc_001**: 기존 테이블 활용 (신규 없음)
+- **brd_001** (2개): notice, notice_file
+- **sys_004~005** (2개): access_log, push_history
 
-### 남은 작업
-1. **DBA 테이블 생성**: 27개 신규 테이블 DDL 전달
-2. **FE 페이지 구현**: 모든 모듈 FE 연동
-3. **pending 항목**: reg_001~003 (등록관리 이월), sys_006 (푸시전송)
+### 2단계: FE 페이지 BE 연동 (DBA 완료 후)
+- **cls_003~011**: 9개 모듈 FE 페이지 ↔ BE API 연동
+- **grd_001~004**: 4개 모듈 FE 페이지 ↔ BE API 연동
+- **cns_001~007**: 7개 모듈 FE 페이지 ↔ BE API 연동
+- **doc_001, brd_001**: 각 2개/2개 화면 FE 연동
+- **sys_004~005, home_001**: 각 1개 화면 FE 연동
+
+### 3단계: Pending 항목 처리
+- **reg_001~003**: 등록관리 이월 항목 (1차 미완료)
+- **sys_006**: 푸시전송 기획 → 구현
+
+### Phase 2 BE — 전체 완료 ✓
+- [x] cls_003~011 (50 endpoints) → 신규 테이블 11개 대기
+- [x] grd_001~004 (13 endpoints) → 신규 테이블 2개 대기
+- [x] cns_001~007 (43 endpoints) → 신규 테이블 10개 대기
+- [x] doc_001 (11 endpoints) → 기존 테이블 활용
+- [x] brd_001 (7 endpoints) → 신규 테이블 2개 대기
+- [x] sys_004~005 (2 endpoints) → 신규 테이블 2개 대기
+- [x] home_001 (3 endpoints) → 신규 테이블 없음
 
 ## 메모
 - **배포 목표**: 2026-04-24 (약 30일 남음)
