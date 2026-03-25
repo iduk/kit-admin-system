@@ -1,23 +1,23 @@
 # 현재 진행 상황
 
-> 마지막 업데이트: 2026-03-25 03:01:28
+> 마지막 업데이트: 2026-03-25 03:01:47
 
 ## 마지막 작업 (이번 세션)
 
-### .claude/settings.local.json에 git commit 명령 추가
+### .claude/settings.local.json git commit 명령 allowlist 추가
 
 **작업 내용**
-- `.claude/settings.local.json` 파일에 초기 커밋용 git command allowlist 추가
-- 최종 커밋 메시지: `WIP(workspace): update local settings with commit command allowlist`
-- kit-workspace 저장소를 위한 git commit 자동화 명령 등록
+- `.claude/settings.local.json` 파일에 git commit 명령을 allowlist에 추가
+- 최종 커밋 메시지: `WIP(settings): allow git commit command in local settings`
+- kit-workspace 저장소의 자동화된 초기 커밋을 위한 git 명령 권한 설정 완료
 
 **완료 사항**
-- ✓ git commit 명령 설정 완료
-- ✓ settings.local.json 업데이트 완료
+- ✓ settings.local.json 내 git commit 명령 allowlist 추가 완료
+- ✓ 로컬 설정 업데이트 완료 — 초기 커밋 스크립트 실행 준비됨
 
 **다음 단계**
-- kit-workspace 초기 커밋 수행 (manifest.json, decisions.md, progress/, domain/, req/, contract/ 등)
-- Phase 2D (doc_001, brd_001, sys_004~006) contract 작성 및 BE 구현 준비
+- kit-workspace 초기 커밋 수행 준비 (manifest.json, decisions.md, progress/, domain/, req/, contract/ 등)
+- Phase 2D (doc_001, brd_001, sys_004~006) contract 작성 및 BE 구현 진행
 
 ---
 
