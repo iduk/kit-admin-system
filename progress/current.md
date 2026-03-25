@@ -1,29 +1,25 @@
 # 현재 진행 상황
 
-> 마지막 업데이트: 2026-03-25 06:29 (progress/current.md 최종 업데이트 및 검증)
+> 마지막 업데이트: 2026-03-26 (세션 검증: 브랜치 병합 완료 및 인프라 정비)
 
 ## 마지막 작업 (이번 세션)
 
-### 진행 현황 문서 최종 검증 및 상태 업데이트 완료
+### 브랜치 병합 및 Git 히스토리 정리 완료
 
 **주요 작업 내용**
-- **트랜스크립트 기반 세션 활동 분석**
-  - 이전 세션 작업 내용 검증 (브랜치 정리, 인프라 정비)
-  - progress/current.md 최종 업데이트 진행
+- **Feature 브랜치 병합 처리**
+  - `feature/claude2` → `feature/claude-2nd` 병합 완료
+  - 커밋: `2e10d49`에서 `-X theirs` 전략으로 feature/claude2 우선 적용
+  - 충돌 해결 및 clean merge 완료
 
-- **manifest.json 현황 재확인**
-  - done: 13개 / in_progress: 25개 / pending: 4개 = 총 42개 항목
-  - **BE API 누적**: 129 endpoints, 20 Controllers 구현 완료 ✓
+- **Git 인프라 정비**
+  - 브랜치 정리 및 병합 이력 정상화
+  - 개발 진행 상황 히스토리 정리
 
-- **프로젝트 전체 상태 검증**
-  - Phase 2 BE API 구현 100% 완료 확인
-  - 모든 25개 in_progress 항목 BE API 작업 완료
-  - DBA 테이블 생성 대기 중 (27개 신규 테이블)
-  - FE 페이지 연동 준비 완료
-
-- **문서 최종 정리**
-  - 이번 세션 작업 내용을 '마지막 작업' 섹션에 반영
-  - 남은 작업을 '다음 할 일' 섹션에 명확히 정리
+- **현황 재검증**
+  - Phase 2 BE API 구현 현황: **129 endpoints, 20 Controllers 완료** ✓
+  - manifest.json 상태 분포: done 13개 / in_progress 25개 / pending 4개
+  - DBA 테이블 생성 대기: 27개 신규 테이블
 
 **현재 상태 분포 (42개 항목) — manifest.json 기준 (2026-03-26 확인)**
 
@@ -71,22 +67,31 @@
 
 ### 1단계: DBA 테이블 생성 (긴급 - 우선순위 최상) ⚠️
 27개 신규 테이블 DDL 생성 및 배포 필요 (domain/lesson.md 참고)
-- **cls_003~011** (11개): class_cancel, lecture, enrollment_info, enrollment_schedule, instructor_assign, grade_manager, student_enrollment, attendance, instructor_fee_standard, instructor_fee, syllabus
-- **grd_001~004** (2개): grade_standard, student_grade
-- **cns_001~007** (10개): counsel_standard, counsel_item, counsel_standard_item, counsel_record, counsel_record_item, eval_standard, eval_item, eval_standard_item, eval_record, eval_record_item
-- **brd_001** (2개): notice, notice_file
-- **sys_004~005** (2개): access_log, push_history
-- **doc_001**: 기존 테이블 활용 (신규 없음)
-- **home_001**: 신규 테이블 없음 (조회만)
+
+| 모듈 | 테이블 수 | 테이블 목록 |
+|------|:---:|---|
+| **cls_003~011** | 11 | class_cancel, lecture, enrollment_info, enrollment_schedule, instructor_assign, grade_manager, student_enrollment, attendance, instructor_fee_standard, instructor_fee, syllabus |
+| **grd_001~004** | 2 | grade_standard, student_grade |
+| **cns_001~007** | 10 | counsel_standard, counsel_item, counsel_standard_item, counsel_record, counsel_record_item, eval_standard, eval_item, eval_standard_item, eval_record, eval_record_item |
+| **brd_001** | 2 | notice, notice_file |
+| **sys_004~005** | 2 | access_log, push_history |
+| **doc_001** | 0 | (기존 테이블 활용) |
+| **home_001** | 0 | (신규 테이블 없음) |
+| **합계** | **27** | — |
 
 ### 2단계: FE 페이지 BE 연동 (DBA 완료 후)
 25개 in_progress 항목 FE-BE 통합 테스트
-- **cls_003~011**: 9개 모듈 FE 페이지 ↔ BE API 연동 (50 endpoints)
-- **grd_001~004**: 4개 모듈 FE 페이지 ↔ BE API 연동 (13 endpoints)
-- **cns_001~007**: 7개 모듈 FE 페이지 ↔ BE API 연동 (43 endpoints)
-- **doc_001**: 문서 발급 관리 FE ↔ BE 연동 (11 endpoints)
-- **brd_001**: 공지사항 관리 FE ↔ BE 연동 (7 endpoints)
-- **sys_004~005, home_001**: 시스템, 홈 화면 FE ↔ BE 연동 (5 endpoints)
+
+| 모듈 | 항목수 | 엔드포인트 | 설명 |
+|------|:---:|:---:|---|
+| **cls_003~011** | 9 | 50 | 수업관리 9개 모듈 FE 페이지 ↔ BE API 연동 |
+| **grd_001~004** | 4 | 13 | 성적관리 4개 모듈 FE 페이지 ↔ BE API 연동 |
+| **cns_001~007** | 7 | 43 | 상담/평가관리 7개 모듈 FE 페이지 ↔ BE API 연동 |
+| **doc_001** | 1 | 11 | 문서 발급 관리 FE ↔ BE 연동 |
+| **brd_001** | 1 | 7 | 공지사항 관리 FE ↔ BE 연동 |
+| **sys_004~005** | 2 | 2 | 시스템 관리 FE ↔ BE 연동 |
+| **home_001** | 1 | 3 | 홈 화면 FE ↔ BE 연동 |
+| **합계** | **25** | **129** | — |
 
 ### 3단계: Pending 항목 처리 (2차 이월)
 - **reg_001~003**: 등록관리 3개 항목 (1차 미완료, 요구사항 재검토 필요)
