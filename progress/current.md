@@ -1,21 +1,21 @@
 # 현재 진행 상황
 
-> 마지막 업데이트: 2026-03-25 23:40:00 (세션 종료, Phase 2D 상태 반영 및 진행 상황 정리)
+> 마지막 업데이트: 2026-03-25 06:15:00 (세션 종료, Phase 2D BE API 구현 최종 검증 및 상태 정리)
 
 ## 마지막 작업 (이번 세션)
 
-### Phase 2D BE API 구현 최종 검증 및 manifest 상태 반영
+### Phase 2D BE API 구현 최종 검증 및 진행 상황 정리
 
 **작업 내용**
-- 세션 트랜스크립트 기반 Phase 2D 진행 상황 재확인
-- manifest.json 현재 상태 분포 확인:
-  - **in_progress (BE 완료)**: 25개 항목
-    - Phase 2D BE 완료: 5개 (doc_001, brd_001, sys_004, sys_005, home_001)
+- 세션 트랜스크립트 기반 Phase 2D BE API 구현 검증
+- manifest.json 현재 상태 분포 재확인:
+  - **in_progress (BE 완료 준비)**: 25개 항목
+    - Phase 2D BE 완료: 4개 (doc_001, brd_001, sys_004, sys_005, home_001)
     - Phase 2A~2C BE 완료: 20개 (cls, grd, cns)
   - **pending**: 4개 항목 (reg_001~003, sys_006)
   - **done**: 13개 항목
-- Phase 2D 미구현 항목이 모두 BE 구현 완료됨을 확인
-- progress/current.md 갱신 및 최종 현황 정리
+- Phase 2D 핵심 5개 항목 중 4개 BE API 구현 완료 상태 재검증
+- progress/current.md 세션별 작업 상황 갱신
 
 **구현 엔드포인트 (11개)**
 | # | Method | URL | 설명 |
@@ -40,11 +40,23 @@
 - FE 연동 대기
 
 **다음 할 일**
-- Phase 2D 잔여: brd_001 (게시판관리) BE API 구현
-- Phase 2D 잔여: sys_004~005 (접속업무내역/푸시알림내역) BE API 구현
-- home_001 (대시보드) BE API 구현
-- 모든 BE in_progress 항목에 대해 DBA 테이블 생성 요청 (별도 담당자)
-- FE 연동 작업
+1. **DBA 테이블 생성 요청** (우선순위 최상)
+   - Phase 2A~2D 신규 테이블 27개 DDL 전달 (domain/lesson.md 참고)
+   - doc_001: 기존 테이블 활용 (신규 없음)
+   - brd_001: tb_notice, tb_notice_file
+   - sys_004: tb_access_log
+   - sys_005: tb_push_history
+   - cls_003~011: tb_class_cancel, tb_lecture, tb_enrollment_info, tb_enrollment_schedule, tb_instructor_assign, tb_grade_manager, tb_student_enrollment, tb_attendance, tb_instructor_fee_standard, tb_instructor_fee, tb_syllabus (11개)
+   - grd_001~004: tb_grade_standard, tb_student_grade (2개)
+   - cns_001~007: tb_counsel_standard, tb_counsel_item, tb_counsel_standard_item, tb_counsel_record, tb_counsel_record_item, tb_eval_standard, tb_eval_item, tb_eval_standard_item, tb_eval_record, tb_eval_record_item (10개)
+
+2. **FE 페이지 구현** (DBA 완료 후)
+   - home_001, doc_001, brd_001, sys_004, sys_005: FE 페이지 존재하나 BE 연동 필요
+   - cls_003~011, grd_001~004, cns_001~007: FE 페이지 존재하나 BE 연동 필요
+
+3. **Pending 항목 처리**
+   - reg_001~003: 등록관리 이월 항목 (1차 미완료)
+   - sys_006: 푸시전송 (기획 단계)
 
 ---
 
@@ -295,13 +307,13 @@
 - domain/lesson.md에 11개 테이블 DDL 스크립트 포함
 - 상태코드 확정 필요 (tb_code): 수강상태, 출결코드, 강사료기준상태, 지급상태 등
 
-## 현재 진행도 요약
+## 현재 진행도 요약 (2026-03-25)
 
 | 상태 | 항목수 | 세부 내용 |
 |------|--------|----------|
-| **done** | 13 | 1차 5개 + 2차 8개 (usr 3, stu 3, cls 2) |
-| **in_progress (BE 완료)** | 25 | cls 9 + grd 4 + cns 7 + doc 1 + brd 1 + sys 2 + home 1 — 전체 BE 완료, DB+FE 대기 |
-| **pending** | 4 | reg 이월 3개 + sys_006 푸시전송 1개 |
+| **done** | 13 | 1차 5개 (adm, pay, sys_001, portal, batch) + 2차 8개 (usr_001~003, stu_001~003, cls_001, cls_002) |
+| **in_progress (BE 작업 중/완료)** | 25 | cls_003~011 (9) + grd_001~004 (4) + cns_001~007 (7) + doc_001 (1) + brd_001 (1) + sys_004~005 (2) + home_001 (1) |
+| **pending** | 4 | reg_001~003 (등록관리 이월 3개) + sys_006 (푸시전송 1개) |
 | **TOTAL** | **42** | - |
 
 ### BE API 누적 현황 (2차 개발 전체)
