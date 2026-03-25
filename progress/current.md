@@ -1,30 +1,37 @@
 # 현재 진행 상황
 
-> 마지막 업데이트: 2026-03-25 (세션 종료, 머지 완료)
+> 마지막 업데이트: 2026-03-25 (Phase 2D 최종 검증 세션 종료)
 
 ## 마지막 작업 (이번 세션)
 
-### Claude Code 인프라 & BE 비즈니스 API 통합 완료
+### Phase 2D 최종 검증 및 세션 종료 상태 반영
 
 **작업 내용**
-- `claude-2nd` 브랜치 (비즈니스 API 129 endpoints) ← `feature/claude2` 브랜치 (Claude Code 인프라) 머지 완료
-- 머지 커밋: `2e10d49` (충돌 없음)
-- **추가 파일**: 23개 (+1,641 lines)
-  - Claude Code agents (7개) + skills (6개) + commands (3개) 통합
-  - `.claude/` 디렉토리 구조 (agents, skills, commands, projects) 완성
+- 세션 트랜스크립트 기반 Phase 2D 진행 상황 최종 재확인
+- manifest.json 현재 상태 분포 확인 및 반영:
 
-**통합 결과 검증**
-- manifest.json 현재 상태 분포 확인:
-  - **done**: 13개 항목
-    - 1차 배포 완료 (5개): adm, pay, sys_001, portal, batch
-    - 2차 진행 중 완료 (8개): usr_001~003, stu_001~003, cls_001~002
-  - **in_progress**: 25개 항목
-    - **Phase 2A~2D BE API 완료 25개**: cls_003~011 (9) + grd_001~004 (4) + cns_001~007 (7) + doc_001 (1) + brd_001 (1) + sys_004~005 (2) + home_001 (1)
-    - **엔드포인트 분포**: cls 50 + grd 13 + cns 43 + doc 11 + brd 7 + sys 2 + home 3 = **129 endpoints**
-  - **pending**: 4개 항목
-    - reg_001~003: 등록관리 (이월 항목)
-    - sys_006: 푸시전송 (기획 단계)
-- BE API 전체 누적: **129 endpoints, 20 Controllers, 27개 신규 테이블**
+**현재 상태 분포 (42개 항목)**
+- **done**: 13개 항목
+  - 1차 배포 완료 (5개): adm, pay, sys_001, portal, batch
+  - 2차 진행 중 완료 (8개): usr_001~003, stu_001~003, cls_001~002
+
+- **in_progress**: 25개 항목 (BE API 129 endpoints, 20 Controllers 완료)
+  - **Phase 2A~2C BE 완료 (20개, 106 endpoints)**
+    - cls_003~011: 9개 항목, 50 endpoints (9개 Controllers, 11개 신규 테이블)
+    - grd_001~004: 4개 항목, 13 endpoints (2개 Controllers, 2개 신규 테이블)
+    - cns_001~007: 7개 항목, 43 endpoints (4개 Controllers, 10개 신규 테이블)
+  - **Phase 2D BE 완료 (5개, 23 endpoints)**
+    - doc_001: 11 endpoints (1개 Controller, 기존 테이블 활용)
+    - brd_001: 7 endpoints (1개 Controller, 2개 신규 테이블)
+    - sys_004~005: 2 endpoints (2개 Controllers, 2개 신규 테이블)
+    - home_001: 3 endpoints (1개 Controller)
+
+- **pending**: 4개 항목
+  - reg_001~003: 등록관리 (이월 항목, 1차 미완료)
+  - sys_006: 푸시전송 (기획 단계)
+
+**BE API 전체 누적 현황**
+- **129 endpoints, 20 Controllers, 27개 신규 테이블**
 - **Phase 2 BE 구현 100% 완료** ✓
 
 **구현 엔드포인트 (11개)**
