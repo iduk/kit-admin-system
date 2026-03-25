@@ -2,6 +2,25 @@
 
 > append-only. 삭제하지 않는다.
 
+## 2026-03-25 23:00 — Phase 2D 기타 모듈 BE API 전체 구현 완료
+- 유형: ✅ 자체 결정
+- 내용: doc_001(11ep) + brd_001(7ep) + sys_004(1ep) + sys_005(1ep) + home_001(3ep) = 23 endpoints 구현 완료
+- 사유: Phase 2C 완료 후 남은 BE 미구현 모듈 일괄 처리
+- 영향: doc_001, brd_001, sys_004, sys_005, home_001
+- 구현물:
+  - PrintController (11 endpoints) — 기존 tb_document_request 활용
+  - NoticeController (7 endpoints) — tb_notice, tb_notice_file 신규
+  - AccessLogController (1 endpoint) — tb_access_log 신규
+  - PushHistoryController (1 endpoint) — tb_push_history 신규
+  - DashboardController (3 endpoints) — 기존 테이블 집계, 신규 테이블 없음
+  - ErrorCode: DOC_001~003, BRD_001~002 추가
+- 기술 결정:
+  - 출력물관리: 기존 DocumentPrintMapper/tb_document_request 패턴 위에 새 Controller/Service 구축
+  - 공지상태: NTC_BGN/END_DTTM 기반 CASE WHEN 동적 계산 (DB 코드값은 참고용)
+  - 대시보드 공지: tb_notice 미존재 시 try-catch로 빈 배열 반환
+  - 대시보드 학기 자동 판정: 월 기반 (3~5봄, 6~8여름, 9~11가을, 12~2겨울)
+- 결과: **2차 개발 BE API 전체 완료** (총 129 endpoints, 20개 Controller)
+
 ## 2026-03-25 22:00 — cns_005~007 평가기준/관리/결과 BE API 구현 완료
 - 유형: ✅ 자체 결정
 - 내용: EvalStandardController (11 endpoints) + EvalController (7 endpoints), EvalStandardService, EvalService, EvalStandardMapper, EvalMapper + XML 2개 + DTO 26개 파일 구현 완료

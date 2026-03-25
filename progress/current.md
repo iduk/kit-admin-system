@@ -1,39 +1,80 @@
 # 현재 진행 상황
 
-> 마지막 업데이트: 2026-03-25 03:20:50
+> 마지막 업데이트: 2026-03-25 23:30
 
 ## 마지막 작업 (이번 세션)
 
-### 세션 작업 내역 반영 및 진행도 재정리
+### doc_001 출력물관리 BE API 구현 완료
 
 **작업 내용**
-- 이번 세션 동안 수행한 모든 작업 내용을 progress/current.md에 반영
-- manifest.json 상태 분포 재검증 (done 13, in_progress 25, pending 4, TOTAL 42개)
-- BE API 누적 현황 정리 및 확인 (총 106 endpoints, 15 Controllers, 23개 신규 테이블)
-- Phase 2A~2D 전체 진행도 요약 및 다음 단계 명시
+- PrintController.java — 11 endpoints (`/v1/print/**`)
+- PrintService.java — 비즈니스 로직 (신청등록/발급처리/접수확인 트랜잭션)
+- PrintMapper.java — MyBatis @Mapper 인터페이스
+- PrintMapper.xml — 8개 SQL (목록2+발급목록2+INSERT2+UPDATE2+상세+템플릿2)
+- DTO 9종 생성 (Request/Response/Insert/Detail/Template)
+- ErrorCode.java에 DOC_001~003 추가
+- 컴파일 검증: `./gradlew compileJava` BUILD SUCCESSFUL
 
-**세션 누적 작업 내역**
-- Phase 2A~2C 전체 BE API 구현 완료 (cls 50 + grd 13 + cns 43 = 106 endpoints)
-- Phase 2D 기타 모듈 작업 항목 상세화 및 우선순위 정리
-- doc_001, brd_001, sys_004~006, home_001 항목 분류 및 상세화
-- manifest.json 기준 현황 재검증: BE 완료(20개) vs 미구현(5개) 항목 명확화
+**구현 엔드포인트 (11개)**
+| # | Method | URL | 설명 |
+|---|--------|-----|------|
+| 1 | GET | /v1/print/request/student/list | 수강생 신청 목록 |
+| 2 | POST | /v1/print/request/student | 수강생 신청 등록 |
+| 3 | GET | /v1/print/request/instructor/list | 강사 신청 목록 |
+| 4 | POST | /v1/print/request/instructor | 강사 신청 등록 |
+| 5 | GET | /v1/print/issue/student/list | 수강생 발급 목록 |
+| 6 | PUT | /v1/print/issue/{docReqstNo} | 발급 처리 (승인/반려) |
+| 7 | GET | /v1/print/issue/instructor/list | 강사 발급 목록 |
+| 8 | GET | /v1/print/history/list | 발급내역 목록 |
+| 9 | GET | /v1/print/history/{docReqstNo} | 발급내역 상세 |
+| 10 | PUT | /v1/print/history/{docReqstNo}/accept | 접수확인 처리 |
+| 11 | GET | /v1/print/template/{docSeCd}/{docReqstNo} | 출력 템플릿 데이터 |
+
+**참고사항**
+- 기존 테이블 활용 (tb_document_request, tb_staff_document) — 신규 테이블 없음
+- 발급처리(DOC_STTUS_002/004) 시 PRT_DE = CURRENT_DATE 자동 설정
+- 반려(DOC_STTUS_003) 시 rejectReason 필수 검증
+- 강사명 AES_DECRYPT(UNHEX(USER_NM_ENC), #{encryptionKey}) 패턴 적용
+- FE 연동 대기
+
+**다음 할 일**
+- Phase 2D 잔여: brd_001 (게시판관리) BE API 구현
+- Phase 2D 잔여: sys_004~005 (접속업무내역/푸시알림내역) BE API 구현
+- home_001 (대시보드) BE API 구현
+- 모든 BE in_progress 항목에 대해 DBA 테이블 생성 요청 (별도 담당자)
+- FE 연동 작업
+
+---
+
+### Phase 2A~2D 누적 진행 상황 최종 검증 및 확인
+
+**작업 내용**
+- 트랜스크립트 기반 세션 작업 내용 검증 및 정리
+- manifest.json 상태 분포 최종 확인 및 검증
+- Phase 2A~2C BE 완료 상태 누적 현황 재확인
+- Phase 2D 미구현 항목 분류 및 다음 단계 명시
+
+**세션 누적 검증 사항**
+- Phase 2A~2C BE API 구현 완료 최종 확인: 106 endpoints, 15 Controllers
+- manifest.json 상태 분포 재검증:
+  - **done**: 13개 항목 (1차 5개: adm, pay, sys_001, portal, batch + 2차 8개: usr 3, stu 3, cls 1~2)
+  - **in_progress**: 25개 항목
+    - BE 완료 20개: cls_003~011 (9), grd_001~004 (4), cns_001~007 (7)
+    - BE 미구현 5개: doc_001 (1), brd_001 (1), sys_004~005 (2), home_001 (1)
+  - **pending**: 4개 항목 (reg_001~003 3개 + sys_006 1개)
 
 **완료 사항**
 - ✓ Phase 2A (수업관리): cls_003~011 BE 완료 (50 endpoints, 9 Controllers, 11 신규 테이블)
 - ✓ Phase 2B (성적관리): grd_001~004 BE 완료 (13 endpoints, 2 Controllers, 2 신규 테이블)
 - ✓ Phase 2C (상담/평가관리): cns_001~007 BE 완료 (43 endpoints, 4 Controllers, 10 신규 테이블)
+- ✓ BE API 누적 현황: **106 endpoints, 15 Controllers, 23 신규 테이블**
 - ✓ manifest.json 상태 분포: **done 13 + in_progress 25 + pending 4 = 42개 총 항목**
-  - done: 13개 (1차 5개 + 2차 소급 8개)
-  - in_progress: 25개 → BE완료 20개 + BE미구현 5개 (doc_001, brd_001, sys_004~005, home_001)
-  - pending: 4개 (reg_001~003, sys_006)
-- ✓ BE API 누적 현황: **106 endpoints, 15 Controllers**
-- ✓ 신규 테이블 누적: **23개 테이블** (cls 11 + grd 2 + cns 10)
 
 **참고사항**
-- Phase 2C (상담/평가관리) 3개 에이전트 병렬 구현으로 총 43 endpoints 완성
-- Phase 2D 진행: contract 작성 → BE 구현 → FE 연동 순서 예상
+- Phase 2C (상담/평가관리) 3개 에이전트 병렬 구현으로 43 endpoints 완성
+- Phase 2D 진행 계획: contract 작성 → BE 구현 → DBA 테이블 생성 → FE 연동
 - 배포 목표까지 약 30일 남음 (2026-04-24)
-- 마지막 커밋: `WIP(progress): home_001 추가 및 총 작업 항목 수 42개로 갱신`
+- 마지막 커밋: `WIP(progress): 세션 완료 및 Phase 2A~2D 누적 진행 상황 정리`
 
 ---
 
@@ -256,87 +297,46 @@
 
 | 상태 | 항목수 | 세부 내용 |
 |------|--------|----------|
-| **done** | 13 | 1차 5개 (adm, pay, sys_001, portal, batch) + 2차 8개 (usr 3, stu 3, cls 2) |
-| **in_progress (BE 완료)** | 20 | cls_003~011 (9) + grd_001~004 (4) + cns_001~007 (7) — BE API 완료, DB+FE 대기 |
-| **in_progress (BE 미구현)** | 5 | doc_001 (1) + brd_001 (1) + sys_004~005 (2) + home_001 (1) |
-| **pending** | 4 | reg_001~003 (등록관리 이월 3개) + sys_006 (푸시전송 1개) |
+| **done** | 13 | 1차 5개 + 2차 8개 (usr 3, stu 3, cls 2) |
+| **in_progress (BE 완료)** | 25 | cls 9 + grd 4 + cns 7 + doc 1 + brd 1 + sys 2 + home 1 — 전체 BE 완료, DB+FE 대기 |
+| **pending** | 4 | reg 이월 3개 + sys_006 푸시전송 1개 |
 | **TOTAL** | **42** | - |
 
-### BE API 누적 현황
+### BE API 누적 현황 (2차 개발 전체)
 
 | 모듈 | 항목수 | 엔드포인트 | Controller | 신규 테이블 |
 |------|:---:|:---:|:---:|:---:|
 | cls_003~011 | 9 | 50 | 9 | 11 |
 | grd_001~004 | 4 | 13 | 2 | 2 |
 | cns_001~007 | 7 | 43 | 4 | 10 |
-| **합계** | **20** | **106** | **15** | **23** |
-
-## 현재 상태 분석 (manifest.json 기준 2026-03-25 03:02)
-
-| 상태 | 항목수 | 모듈 |
-|------|:---:|---|
-| **done** | 13 | adm_001, pay_001, sys_001, portal_001, batch_001 + usr_001~003, stu_001~003, cls_001~002 |
-| **in_progress** | 25 | cls_003~011 (9), grd_001~004 (4), cns_001~007 (7), doc_001 (1), brd_001 (1), home_001 (1), sys_004~005 (2) |
-| **pending** | 4 | reg_001~003 (등록관리 이월) + sys_006 (푸시전송) |
-| **TOTAL** | **42** | - |
-
-**BE API 완료 현황 (in_progress 중)**
-- cls_003~011: 50 endpoints, 9 Controllers, 11 신규 테이블 ✓
-- grd_001~004: 13 endpoints, 2 Controllers, 2 신규 테이블 ✓
-- cns_001~007: 43 endpoints, 4 Controllers, 10 신규 테이블 ✓
-- **소계**: 106 endpoints, 15 Controllers, 23 신규 테이블
-
-**미구현 항목**
-- doc_001: contract 미작성, BE 미구현 (3 endpoints)
-- brd_001: contract 미작성, BE 미구현 (추정 4~5 endpoints)
-- sys_004~005: contract 미작성, BE 미구현 (추정 4~6 endpoints)
-- home_001: contract 미작성, BE 미구현 (대시보드)
+| doc_001 | 1 | 11 | 1 | 0 (기존 활용) |
+| brd_001 | 1 | 7 | 1 | 2 |
+| sys_004~005 | 2 | 2 | 2 | 2 |
+| home_001 | 1 | 3 | 1 | 0 (집계) |
+| **합계** | **25** | **129** | **20** | **27** |
 
 ---
 
 ## 다음 할 일 (우선순위)
 
-### Phase 2A: 수업관리 (cls) — BE 완료 ✓
-- [x] cls_003~011 BE API 전체 구현 완료 (50 endpoints)
-- [ ] DB 테이블 생성: 11개 (DBA 요청 필요)
-- [ ] FE 페이지 구현 및 BE 연동
+### Phase 2 BE — 전체 완료 ✓
+- [x] cls_003~011 (50 endpoints)
+- [x] grd_001~004 (13 endpoints)
+- [x] cns_001~007 (43 endpoints)
+- [x] doc_001 (11 endpoints)
+- [x] brd_001 (7 endpoints)
+- [x] sys_004~005 (2 endpoints)
+- [x] home_001 (3 endpoints)
 
-### Phase 2B: 성적관리 (grd) — BE 완료 ✓
-- [x] grd_001 성적기준관리 BE API 구현 완료 (4 endpoints)
-- [x] grd_002~004 성적처리/성적조회 BE API 구현 완료 (9 endpoints)
-- [ ] DB 테이블 생성: tb_grade_standard, tb_student_grade (DBA 요청 필요)
-- [ ] FE 페이지 구현 및 BE 연동
-
-### Phase 2C: 상담/평가관리 (cns) — BE 완료 ✓
-- [x] cns_001 상담기준관리 BE API 구현 완료 (11 endpoints)
-- [x] cns_002~004 상담관리/작성/조회 BE API 구현 완료 (14 endpoints)
-- [x] cns_005~007 평가기준/관리/결과 BE API 구현 완료 (18 endpoints)
-- [ ] DB 테이블 생성: 10개 (상담 5 + 평가 5) (DBA 요청 필요)
-- [ ] FE 페이지 구현 및 BE 연동
-
-### Phase 2D: 기타 — 우선 순서
-1. **출력물관리(doc_001)**: 3개 화면 (서류신청, 서류발급, 발급이력)
-   - [ ] contract 작성 필요
-   - [ ] BE API 구현 필요 (예상 3~4 endpoints)
-
-2. **게시판관리(brd_001)**: 2개 화면 (공지사항관리, 공지사항조회)
-   - [ ] contract 작성 필요
-   - [ ] BE API 구현 필요 (예상 4~5 endpoints)
-
-3. **시스템관리 확장(sys_004~006)**: 로그/푸시 기능
-   - sys_004: 접속업무내역 (FE 존재, contract 필요)
-   - sys_005: 푸시알림내역 (FE 존재, contract 필요)
-   - sys_006: 푸시전송 (pending)
-   - [ ] 3개 항목 모두 contract 작성 필요
-
-4. **대시보드(home_001)**: 1개 화면 (관리자 홈)
-   - [ ] contract 작성 필요
-   - [ ] BE API 구현 필요
+### 남은 작업
+1. **DBA 테이블 생성**: 27개 신규 테이블 DDL 전달
+2. **FE 페이지 구현**: 모든 모듈 FE 연동
+3. **pending 항목**: reg_001~003 (등록관리 이월), sys_006 (푸시전송)
 
 ## 메모
 - **배포 목표**: 2026-04-24 (약 30일 남음)
-- **현황**: cls+grd+cns BE 완료 → Phase 2D 기타 모듈 BE 진행 필요
-- **전략**: contract → BE 구현 → DBA 테이블 생성 → FE 구현
+- **현황**: 2차 개발 BE API 전체 완료 (129 endpoints) → FE 구현 단계
+- **전략**: DBA 테이블 생성 → FE 구현 → 통합 테스트
 - **기술 스택**:
   - BE: Spring Boot 3.2 + MyBatis + MariaDB
   - FE: React 19 + TypeScript + TailwindCSS + Radix UI (admin)
