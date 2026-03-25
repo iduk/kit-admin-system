@@ -39,7 +39,8 @@
       "Bash(cd /Users/duki/Documents/WORK/repo/kit-backend-admin && claude mcp add mariadb -e MYSQL_HOST=\"13.124.193.46\" -e MYSQL_PORT=\"13306\" -e MYSQL_USER=\"kit_dev\" -e MYSQL_PASS='&kit&1Q@' -e MYSQL_DB=\"kit_dev\" -e ALLOW_INSERT_OPERATION=\"false\" -e ALLOW_UPDATE_OPERATION=\"false\" -e ALLOW_DELETE_OPERATION=\"false\" -- npx -y @benborla29/mcp-server-mysql)",
       "Bash(cd /Users/duki/Documents/WORK/repo/kit-backend-api && claude mcp add mariadb -e MYSQL_HOST=\"13.124.193.46\" -e MYSQL_PORT=\"13306\" -e MYSQL_USER=\"kit_dev\" -e MYSQL_PASS='&kit&1Q@' -e MYSQL_DB=\"kit_dev\" -e ALLOW_INSERT_OPERATION=\"false\" -e ALLOW_UPDATE_OPERATION=\"false\" -e ALLOW_DELETE_OPERATION=\"false\" -- npx -y @benborla29/mcp-server-mysql)",
       "Bash(cd /Users/duki/Documents/WORK/repo/kit-backend-batch && claude mcp add mariadb -e MYSQL_HOST=\"13.124.193.46\" -e MYSQL_PORT=\"13306\" -e MYSQL_USER=\"kit_dev\" -e MYSQL_PASS='&kit&1Q@' -e MYSQL_DB=\"kit_dev\" -e ALLOW_INSERT_OPERATION=\"false\" -e ALLOW_UPDATE_OPERATION=\"false\" -e ALLOW_DELETE_OPERATION=\"false\" -- npx -y @benborla29/mcp-server-mysql)",
-      "Bash(claude mcp add mariadb -e MYSQL_HOST=\"13.124.193.46\" -e MYSQL_PORT=\"13306\" -e MYSQL_USER=\"kit_dev\" -e MYSQL_PASS='&kit&1Q@' -e MYSQL_DB=\"kit_dev\" -e ALLOW_INSERT_OPERATION=\"false\" -e ALLOW_UPDATE_OPERATION=\"false\" -e ALLOW_DELETE_OPERATION=\"false\" -- npx -y @benborla29/mcp-server-mysql)"
+      "Bash(claude mcp add mariadb -e MYSQL_HOST=\"13.124.193.46\" -e MYSQL_PORT=\"13306\" -e MYSQL_USER=\"kit_dev\" -e MYSQL_PASS='&kit&1Q@' -e MYSQL_DB=\"kit_dev\" -e ALLOW_INSERT_OPERATION=\"false\" -e ALLOW_UPDATE_OPERATION=\"false\" -e ALLOW_DELETE_OPERATION=\"false\" -- npx -y @benborla29/mcp-server-mysql)",
+      "mcp__mariadb__mysql_query"
     ]
   }
 }
