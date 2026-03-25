@@ -1,29 +1,37 @@
 # 현재 진행 상황
 
-> 마지막 업데이트: 2026-03-25 03:03:35
+> 마지막 업데이트: 2026-03-25 03:18:10
 
 ## 마지막 작업 (이번 세션)
 
-### Phase 2D 기타 모듈 작업 항목 상세화 및 다음 단계 정리
+### progress/current.md 업데이트: 세션 작업 내용 반영 및 진행도 재정리
 
 **작업 내용**
-- progress/current.md 파일의 Phase 2D 섹션 상세화
-- 기타 미구현 모듈(doc_001, brd_001, sys_004~006, home_001)의 작업 범위 명시
-- Phase 2D 총 4개 항목, 예상 10~15개 endpoints, 신규 테이블 3~4개 추정
-- manifest.json 기준 현황 재검증 (done 13, in_progress 25, pending 4, TOTAL 42개)
+- 이번 세션 동안 진행한 모든 작업 내용을 progress/current.md에 기록
+- manifest.json 현황 재검증 (done 13, in_progress 25, pending 4, TOTAL 42개)
+- Phase 2D 기타 모듈 상세화 정보 유지 및 확인
+- BE API 누적 현황 재정리 (총 106 endpoints, 15 Controllers, 23개 신규 테이블)
+
+**세션 누적 작업 내역**
+- Phase 2D 기타 모듈 작업 항목 상세화 및 우선순위 정리 (이전 세션)
+- doc_001, brd_001, sys_004~006, home_001 항목 분류 및 상세화
+- manifest.json 기준 현황 재검증: BE 완료 vs 미구현 항목 명확화
 
 **완료 사항**
 - ✓ Phase 2D 구조 정리: 4가지 주요 작업 항목 우선순위 명시
-- ✓ doc_001: 3개 화면 (서류신청, 서류발급, 발급이력) + 예상 3~4 endpoints
-- ✓ brd_001: 2개 화면 (공지사항관리, 공지사항조회) + 예상 4~5 endpoints
-- ✓ sys_004~006: 3개 항목 (접속업무내역, 푸시알림내역, 푸시전송)
-- ✓ home_001: 1개 화면 (관리자 대시보드)
-- ✓ manifest.json 기준 현황 재확인: BE 완료 vs 미구현 항목 명확화
-- ✓ 최종 커밋: `WIP(progress): Phase 2D 기타 모듈 작업 항목 상세화 및 다음 단계 정리`
+  - 1순위: doc_001 (서류신청/발급/이력 3개 화면)
+  - 2순위: brd_001 (공지사항관리/조회 2개 화면)
+  - 3순위: sys_004~006 (접속내역/푸시알림/푸시전송)
+  - 4순위: home_001 (관리자 대시보드 1개 화면)
+- ✓ manifest.json 상태 분포: done 13, in_progress 25 (BE완료 20 + BE미구현 5), pending 4
+- ✓ BE API 누적 현황 정리: cls 50 + grd 13 + cns 43 = **106 endpoints**
+- ✓ 신규 테이블 누적: cls 11 + grd 2 + cns 10 = **23개 테이블** (DBA 요청 필요)
 
 **참고사항**
-- Phase 2D 작업 예상 소요 기간: 7~10일 (contract + BE + DB + FE)
+- Phase 2C (상담/평가관리) 3개 에이전트 병렬 구현으로 총 43 endpoints 완성
+- Phase 2D 진행: contract 작성 → BE 구현 → FE 연동 순서 예상
 - 배포 목표까지 약 30일 남음 (2026-04-24)
+- 마지막 커밋: `WIP(progress): home_001 추가 및 총 작업 항목 수 42개로 갱신`
 
 ---
 
