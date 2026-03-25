@@ -282,27 +282,40 @@
 
 ### Phase 2A: 수업관리 (cls) — BE 완료 ✓
 - [x] cls_003~011 BE API 전체 구현 완료 (50 endpoints)
-- [ ] DB 테이블 생성: 11개 (DBA 요청)
-- [ ] FE 페이지 구현
+- [ ] DB 테이블 생성: 11개 (DBA 요청 필요)
+- [ ] FE 페이지 구현 및 BE 연동
 
 ### Phase 2B: 성적관리 (grd) — BE 완료 ✓
 - [x] grd_001 성적기준관리 BE API 구현 완료 (4 endpoints)
 - [x] grd_002~004 성적처리/성적조회 BE API 구현 완료 (9 endpoints)
-- [ ] DB 테이블 생성: tb_grade_standard, tb_student_grade (DBA 요청)
-- [ ] FE 페이지 구현
+- [ ] DB 테이블 생성: tb_grade_standard, tb_student_grade (DBA 요청 필요)
+- [ ] FE 페이지 구현 및 BE 연동
 
 ### Phase 2C: 상담/평가관리 (cns) — BE 완료 ✓
 - [x] cns_001 상담기준관리 BE API 구현 완료 (11 endpoints)
 - [x] cns_002~004 상담관리/작성/조회 BE API 구현 완료 (14 endpoints)
 - [x] cns_005~007 평가기준/관리/결과 BE API 구현 완료 (18 endpoints)
-- [ ] DB 테이블 생성: 10개 (상담 5 + 평가 5) (DBA 요청)
-- [ ] FE 페이지 구현
+- [ ] DB 테이블 생성: 10개 (상담 5 + 평가 5) (DBA 요청 필요)
+- [ ] FE 페이지 구현 및 BE 연동
 
-### Phase 2D: 기타 — 다음 진행
-1. 출력물관리(doc_001): 3개 화면 — contract 작성 + BE 구현 필요
-2. 게시판관리(brd_001): 2개 화면 — contract 작성 + BE 구현 필요
-3. 시스템관리 확장(sys_004~005): 접속/푸시 로그 — contract 작성 + BE 구현 필요
-4. 대시보드(home_001): 1개 화면 — contract 작성 + BE 구현 필요
+### Phase 2D: 기타 — 우선 순서
+1. **출력물관리(doc_001)**: 3개 화면 (서류신청, 서류발급, 발급이력)
+   - [ ] contract 작성 필요
+   - [ ] BE API 구현 필요 (예상 3~4 endpoints)
+
+2. **게시판관리(brd_001)**: 2개 화면 (공지사항관리, 공지사항조회)
+   - [ ] contract 작성 필요
+   - [ ] BE API 구현 필요 (예상 4~5 endpoints)
+
+3. **시스템관리 확장(sys_004~006)**: 로그/푸시 기능
+   - sys_004: 접속업무내역 (FE 존재, contract 필요)
+   - sys_005: 푸시알림내역 (FE 존재, contract 필요)
+   - sys_006: 푸시전송 (pending)
+   - [ ] 3개 항목 모두 contract 작성 필요
+
+4. **대시보드(home_001)**: 1개 화면 (관리자 홈)
+   - [ ] contract 작성 필요
+   - [ ] BE API 구현 필요
 
 ## 메모
 - **배포 목표**: 2026-04-24 (약 30일 남음)
