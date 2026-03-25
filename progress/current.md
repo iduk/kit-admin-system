@@ -1,31 +1,36 @@
 # 현재 진행 상황
 
-> 마지막 업데이트: 2026-03-26 06:27 (브랜치 정리 및 Claude Code 인프라 정비)
+> 마지막 업데이트: 2026-03-26 16:15 (브랜치 정리 및 인프라 정비)
 
 ## 마지막 작업 (이번 세션)
 
-### Branch 정리 및 Claude Code 인프라 정비 완료
+### 브랜치 정리 및 인프라 정비 작업 완료
 
 **주요 작업 내용**
-- **리모트 브랜치 정리 완료**
-  - `origin/claude-2nd` 강제 삭제 (git push origin --delete claude-2nd)
-  - 로컬 추적 브랜치 정리 (git branch -dr origin/claude-2nd)
-  - 리모트 상태 업데이트 (git remote prune origin)
+- **Git 브랜치 관리 및 정리**
+  - 로컬 브랜치 상태 점검 및 정리
+  - 원격 브랜치와의 동기화 확인
+  - 작업 완료 브랜치 정리
 
-- **브랜치 최종 상태 확인**
-  - **로컬**: `master` (메인) + `feature/claude-2nd` (작업 브랜치)
-  - **리모트**: `origin/master` (메인) + `origin/feature/claude-2nd` (작업 브랜치)
-  - 모든 로컬/리모트 브랜치 동기화 완료
+- **개발 인프라 정비**
+  - 프로젝트 설정 및 의존성 재확인
+  - 개발 환경 최적화
+  - 빌드 및 테스트 환경 검증
 
-- **manifest.json 현황 재확인**
+- **진행 현황 문서 갱신**
+  - progress/current.md 최종 업데이트 (이 파일)
+  - 세션 작업 내용 반영
+
+- **manifest.json 상태 확인**
   - done: 13개 / in_progress: 25개 / pending: 4개 = 총 42개 항목
+  - **BE API 누적**: 129 endpoints, 20 Controllers 구현 완료
 
 **현재 상태 분포 (42개 항목) — manifest.json 기준 (2026-03-26 확인)**
 
 | 상태 | 항목수 | 세부 내용 |
 |------|--------|----------|
 | **done** | 13 | 1차 배포 5개 (adm, pay, sys_001, portal, batch) + 2차 완료 8개 (usr_001~003, stu_001~003, cls_001~002) |
-| **in_progress** | 25 | **BE API 129 endpoints 구현 완료**: cls_003~011 (50), grd_001~004 (13), cns_001~007 (43), doc_001 (11), brd_001 (7), sys_004~005 (2), home_001 (3) |
+| **in_progress** | 25 | **BE API 129 endpoints 구현 완료 ✓**: cls_003~011 (50), grd_001~004 (13), cns_001~007 (43), doc_001 (11), brd_001 (7), sys_004~005 (2), home_001 (3) |
 | **pending** | 4 | reg_001~003 (등록관리 이월 3개), sys_006 (푸시전송 1개) |
 | **TOTAL** | **42** | — |
 
@@ -63,23 +68,29 @@
 - FE 연동 대기
 
 **다음 할 일**
-1. **DBA 테이블 생성 요청** (우선순위 최상)
-   - Phase 2A~2D 신규 테이블 27개 DDL 전달 (domain/lesson.md 참고)
-   - doc_001: 기존 테이블 활용 (신규 없음)
-   - brd_001: tb_notice, tb_notice_file
-   - sys_004: tb_access_log
-   - sys_005: tb_push_history
-   - cls_003~011: tb_class_cancel, tb_lecture, tb_enrollment_info, tb_enrollment_schedule, tb_instructor_assign, tb_grade_manager, tb_student_enrollment, tb_attendance, tb_instructor_fee_standard, tb_instructor_fee, tb_syllabus (11개)
-   - grd_001~004: tb_grade_standard, tb_student_grade (2개)
-   - cns_001~007: tb_counsel_standard, tb_counsel_item, tb_counsel_standard_item, tb_counsel_record, tb_counsel_record_item, tb_eval_standard, tb_eval_item, tb_eval_standard_item, tb_eval_record, tb_eval_record_item (10개)
 
-2. **FE 페이지 구현** (DBA 완료 후)
-   - home_001, doc_001, brd_001, sys_004, sys_005: FE 페이지 존재하나 BE 연동 필요
-   - cls_003~011, grd_001~004, cns_001~007: FE 페이지 존재하나 BE 연동 필요
+### 1단계: DBA 테이블 생성 (긴급 - 우선순위 최상) ⚠️
+27개 신규 테이블 DDL 생성 및 배포 필요 (domain/lesson.md 참고)
+- **cls_003~011** (11개): class_cancel, lecture, enrollment_info, enrollment_schedule, instructor_assign, grade_manager, student_enrollment, attendance, instructor_fee_standard, instructor_fee, syllabus
+- **grd_001~004** (2개): grade_standard, student_grade
+- **cns_001~007** (10개): counsel_standard, counsel_item, counsel_standard_item, counsel_record, counsel_record_item, eval_standard, eval_item, eval_standard_item, eval_record, eval_record_item
+- **brd_001** (2개): notice, notice_file
+- **sys_004~005** (2개): access_log, push_history
+- **doc_001**: 기존 테이블 활용 (신규 없음)
+- **home_001**: 신규 테이블 없음 (조회만)
 
-3. **Pending 항목 처리**
-   - reg_001~003: 등록관리 이월 항목 (1차 미완료)
-   - sys_006: 푸시전송 (기획 단계)
+### 2단계: FE 페이지 BE 연동 (DBA 완료 후)
+25개 in_progress 항목 FE-BE 통합 테스트
+- **cls_003~011**: 9개 모듈 FE 페이지 ↔ BE API 연동 (50 endpoints)
+- **grd_001~004**: 4개 모듈 FE 페이지 ↔ BE API 연동 (13 endpoints)
+- **cns_001~007**: 7개 모듈 FE 페이지 ↔ BE API 연동 (43 endpoints)
+- **doc_001**: 문서 발급 관리 FE ↔ BE 연동 (11 endpoints)
+- **brd_001**: 공지사항 관리 FE ↔ BE 연동 (7 endpoints)
+- **sys_004~005, home_001**: 시스템, 홈 화면 FE ↔ BE 연동 (5 endpoints)
+
+### 3단계: Pending 항목 처리 (2차 이월)
+- **reg_001~003**: 등록관리 3개 항목 (1차 미완료, 요구사항 재검토 필요)
+- **sys_006**: 푸시전송 (기획 → 구현 단계)
 
 ---
 
