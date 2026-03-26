@@ -1,14 +1,14 @@
-# KIT Workspace
+# KIT Admin System
 
-KIT 학사관리시스템 2차 개발 작업 허브.
-코드는 각 레포에, 작업 상태/문서/규칙은 여기서 관리한다.
+KIT 학사관리시스템 작업 허브.
+`kit-frontend-admin` + `kit-backend-admin` 두 레포의 코드 작업 상태/문서/규칙을 여기서 관리한다.
 
 ---
 
 ## 시작 방법
 
 ```bash
-cd /Users/duki/Documents/WORK/repo/kit-workspace
+cd /Users/duki/Documents/WORK/repo/kit-admin-system
 claude
 ```
 
@@ -34,7 +34,7 @@ Claude Code가 자동으로:
 ## 디렉토리 구조
 
 ```
-kit-workspace/
+kit-admin-system/
 ├── CLAUDE.md                    ← 자동 실행 지시서 (핵심)
 ├── README.md                    ← 이 파일
 ├── init-pipeline.sh             ← 초기화 스크립트
@@ -63,21 +63,17 @@ kit-workspace/
 
 ---
 
-## 레포 구성
+## 담당 레포
 
 | 역할 | 경로 |
 |------|------|
-| 관리자 프론트 (2차 메인) | `../kit-frontend-admin` |
-| 관리자 API (2차 메인) | `../kit-backend-admin` |
-| 학생 포털 프론트 | `../kit-frontend-web` |
-| 학생 포털 API | `../kit-backend-api` |
-| 배치 스케줄러 | `../kit-backend-batch` |
+| 관리자 프론트 (React/FSD) | `../kit-frontend-admin` |
+| 관리자 API (Spring Boot/MyBatis) | `../kit-backend-admin` |
 
-> kit-workspace 자체에는 코드를 쓰지 않는다. 문서/상태 관리만.
+> kit-admin-system 자체에는 코드를 쓰지 않는다. 문서/상태 관리만.
 
 ---
 
 ## 기획 스펙
 
-- 명세서: `../kit-frontend-admin/docs/specs_2nd/`
-- Figma 원본: `https://www.figma.com/design/8frPKJNGKoRXvrD5RJ7xkH/`
+Figma 화면설계서: `https://www.figma.com/design/8frPKJNGKoRXvrD5RJ7xkH/`
