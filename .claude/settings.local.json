@@ -44,7 +44,10 @@
       "Bash(yarn)",
       "mcp__claude_ai_Figma__get_metadata",
       "Read(//Users/duki/Documents/WORK/repo/kit-backend-admin/src/main/java/kr/ac/**)",
-      "Read(//Users/duki/Documents/WORK/repo/kit-backend-admin/src/main/java/**)"
+      "Read(//Users/duki/Documents/WORK/repo/kit-backend-admin/src/main/java/**)",
+      "Bash(for id in a9d338b8eb26f4940 ac6376366ad45f822 a007a1145f8e6a2ca)",
+      "Bash(do echo '=== $id ===')",
+      "Read(//private/tmp/claude-501/-Users-duki-Documents-WORK-repo-kit-admin-system/tasks/**)"
     ]
   }
 }
