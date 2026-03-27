@@ -42,7 +42,9 @@
       "Bash(claude mcp add mariadb -e MYSQL_HOST=\"13.124.193.46\" -e MYSQL_PORT=\"13306\" -e MYSQL_USER=\"kit_dev\" -e MYSQL_PASS='&kit&1Q@' -e MYSQL_DB=\"kit_dev\" -e ALLOW_INSERT_OPERATION=\"false\" -e ALLOW_UPDATE_OPERATION=\"false\" -e ALLOW_DELETE_OPERATION=\"false\" -- npx -y @benborla29/mcp-server-mysql)",
       "mcp__mariadb__mysql_query",
       "Bash(yarn)",
-      "mcp__claude_ai_Figma__get_metadata"
+      "mcp__claude_ai_Figma__get_metadata",
+      "Read(//Users/duki/Documents/WORK/repo/kit-backend-admin/src/main/java/kr/ac/**)",
+      "Read(//Users/duki/Documents/WORK/repo/kit-backend-admin/src/main/java/**)"
     ]
   }
 }
