@@ -51,7 +51,9 @@
       "Bash(find /Users/duki/Documents/WORK/repo/kit-frontend-admin/src -type f \\\\\\( -name \"*.ts\" -o -name \"*.tsx\" \\\\\\) 2>/dev/null | head -30)",
       "Bash(find /Users/duki/Documents/WORK/repo/kit-backend-admin -type f \\\\\\( -name \"*permission*\" -o -name \"*design*\" \\\\\\) 2>/dev/null | head -20)",
       "Bash(for file in /Users/duki/Documents/WORK/repo/kit-frontend-admin/src/pages/admission/standard/StandardPage.tsx /Users/duki/Documents/WORK/repo/kit-frontend-admin/src/pages/admission/application/ApplicationPage.tsx /Users/duki/Documents/WORK/repo/kit-frontend-admin/src/pages/user/staff-list/StaffListPage.tsx /Users/duki/Documents/WORK/repo/kit-frontend-admin/src/pages/user/instructor-list/InstructorListPage.tsx /Users/duki/Documents/WORK/repo/kit-frontend-admin/src/pages/user/account-list/AccountListPage.tsx /Users/duki/Documents/WORK/repo/kit-frontend-admin/src/pages/payment/bank-account/BankAccountPage.tsx)",
-      "Bash(do echo '=== $\\(basename $\\(dirname $file\\)\\)/$\\(basename $file\\) ===' wc -l $file)"
+      "Bash(do echo '=== $\\(basename $\\(dirname $file\\)\\)/$\\(basename $file\\) ===' wc -l $file)",
+      "mcp__claude_ai_Figma__get_design_context",
+      "mcp__claude_ai_Figma__get_screenshot"
     ]
   }
 }
