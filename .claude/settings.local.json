@@ -61,7 +61,8 @@
       "Bash(/dev/null else echo '\\(파일 없음\\)' fi echo done)",
       "mcp__plugin_figma_figma__get_metadata",
       "mcp__plugin_figma_figma__get_design_context",
-      "Skill(screen-design-output)"
+      "Skill(screen-design-output)",
+      "mcp__plugin_figma_figma__use_figma"
     ]
   }
 }
