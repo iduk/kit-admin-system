@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Hook: SessionStart
 # 세션 시작 시 최근 git 커밋과 progress/current.md를 컨텍스트로 로드
+# DBA 대기 중 상태 감지 시 DB 스키마 확인 플래그 추가
 
 set -euo pipefail
 
@@ -20,7 +21,12 @@ fi
 # 최근 git 커밋
 RECENT_COMMITS=$(git log --oneline -5 2>/dev/null || true)
 if [ -n "$RECENT_COMMITS" ]; then
-  CONTEXT="${CONTEXT}Recent commits:\n$RECENT_COMMITS"
+  CONTEXT="${CONTEXT}Recent commits:\n$RECENT_COMMITS\n\n"
+fi
+
+# DBA 대기 중 감지 → DB 스키마 확인 플래그
+if grep -q "DBA 대기\|DBA 생성 대기\|DBA 팀" "progress/current.md" 2>/dev/null; then
+  CONTEXT="${CONTEXT}[DB_SCHEMA_CHECK_REQUIRED]\nDBA 대기 중 상태 감지. MariaDB MCP로 현재 스키마를 조회하고 domain/*.md와 비교할 것.\n변경이 있으면 Impact Analyzer를 호출할 것.\n"
 fi
 
 # JSON 출력
