@@ -47,7 +47,11 @@
       "Read(//Users/duki/Documents/WORK/repo/kit-backend-admin/src/main/java/**)",
       "Bash(for id in a9d338b8eb26f4940 ac6376366ad45f822 a007a1145f8e6a2ca)",
       "Bash(do echo '=== $id ===')",
-      "Read(//private/tmp/claude-501/-Users-duki-Documents-WORK-repo-kit-admin-system/tasks/**)"
+      "Read(//private/tmp/claude-501/-Users-duki-Documents-WORK-repo-kit-admin-system/tasks/**)",
+      "Bash(find /Users/duki/Documents/WORK/repo/kit-frontend-admin/src -type f \\\\\\( -name \"*.ts\" -o -name \"*.tsx\" \\\\\\) 2>/dev/null | head -30)",
+      "Bash(find /Users/duki/Documents/WORK/repo/kit-backend-admin -type f \\\\\\( -name \"*permission*\" -o -name \"*design*\" \\\\\\) 2>/dev/null | head -20)",
+      "Bash(for file in /Users/duki/Documents/WORK/repo/kit-frontend-admin/src/pages/admission/standard/StandardPage.tsx /Users/duki/Documents/WORK/repo/kit-frontend-admin/src/pages/admission/application/ApplicationPage.tsx /Users/duki/Documents/WORK/repo/kit-frontend-admin/src/pages/user/staff-list/StaffListPage.tsx /Users/duki/Documents/WORK/repo/kit-frontend-admin/src/pages/user/instructor-list/InstructorListPage.tsx /Users/duki/Documents/WORK/repo/kit-frontend-admin/src/pages/user/account-list/AccountListPage.tsx /Users/duki/Documents/WORK/repo/kit-frontend-admin/src/pages/payment/bank-account/BankAccountPage.tsx)",
+      "Bash(do echo '=== $\\(basename $\\(dirname $file\\)\\)/$\\(basename $file\\) ===' wc -l $file)"
     ]
   }
 }
