@@ -1,0 +1,525 @@
+{
+  "project": "KIT 학사관리시스템",
+  "version": "2.0",
+  "updated_at": "2026-03-28T01:30",
+  "phase": "2차 개발",
+  "deadline": "2026-04-24",
+  "figma_source": "https://www.figma.com/design/8frPKJNGKoRXvrD5RJ7xkH/",
+  "architecture_overview": "base/architecture_overview_20260327_0040.md",
+  "architecture_overview_history": [],
+  "modules": {
+    "adm": {
+      "name": "입학관리",
+      "phase": "1차",
+      "items": {
+        "adm_001": {
+          "title": "입학관리 전체 (6개 화면)",
+          "status": "done",
+          "req": "req/adm_001_20260325_0900.md",
+          "contract": "contract/adm_001_20260325_0900.md",
+          "tc": [],
+          "history": [
+            "2026-02-13 1차 배포 완료"
+          ]
+        }
+      }
+    },
+    "pay": {
+      "name": "등록/납부관리",
+      "phase": "1차",
+      "items": {
+        "pay_001": {
+          "title": "등록/납부관리 전체 (8개 화면)",
+          "status": "done",
+          "req": "req/pay_001_20260325_0900.md",
+          "contract": "contract/pay_001_20260325_0900.md",
+          "tc": [],
+          "history": [
+            "2026-02-13 1차 배포 완료"
+          ]
+        }
+      }
+    },
+    "sys": {
+      "name": "시스템관리",
+      "phase": "1차 + 2차 확장",
+      "items": {
+        "sys_001": {
+          "title": "시스템관리 기본 (3개 화면)",
+          "status": "done",
+          "req": "req/sys_001_20260325_0900.md",
+          "contract": "contract/sys_001_20260325_0900.md",
+          "tc": [],
+          "history": [
+            "2026-02-13 1차 배포 완료"
+          ]
+        },
+        "sys_004": {
+          "title": "접속업무내역",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "sys_005": {
+          "title": "푸시알림내역",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "sys_006": {
+          "title": "푸시전송",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "sys_007": {
+          "title": "내정보",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        }
+      }
+    },
+    "portal": {
+      "name": "학생포털",
+      "phase": "1차",
+      "items": {
+        "portal_001": {
+          "title": "학생포털 전체",
+          "status": "done",
+          "req": "req/portal_001_20260325_0900.md",
+          "contract": "contract/portal_001_20260325_0900.md",
+          "tc": [],
+          "history": [
+            "2026-02-13 1차 배포 완료"
+          ]
+        }
+      }
+    },
+    "batch": {
+      "name": "배치처리",
+      "phase": "1차",
+      "items": {
+        "batch_001": {
+          "title": "배치처리 전체 (4개 잡)",
+          "status": "done",
+          "req": "req/batch_001_20260325_0900.md",
+          "contract": "contract/batch_001_20260325_0900.md",
+          "tc": [],
+          "history": [
+            "2026-02-13 1차 배포 완료"
+          ]
+        }
+      }
+    },
+    "home": {
+      "name": "홈 (대시보드)",
+      "phase": "2차",
+      "items": {
+        "home_001": {
+          "title": "대시보드",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        }
+      }
+    },
+    "usr": {
+      "name": "사용자관리 확장",
+      "phase": "2차",
+      "items": {
+        "usr_001": {
+          "title": "교직원관리",
+          "status": "pending",
+          "req": "req/usr_001_20260328_0100.md",
+          "contract": "contract/usr_001_20260328_0100.md",
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)",
+            "2026-03-28 req+contract 작성 (Figma get_design_context 기반)"
+          ]
+        },
+        "usr_002": {
+          "title": "강사관리",
+          "status": "pending",
+          "req": "req/usr_002_20260328_0100.md",
+          "contract": "contract/usr_002_20260328_0100.md",
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)",
+            "2026-03-28 req+contract 작성 (Figma get_design_context 기반)"
+          ]
+        },
+        "usr_003": {
+          "title": "계정관리",
+          "status": "pending",
+          "req": "req/usr_003_20260328_0100.md",
+          "contract": "contract/usr_003_20260328_0100.md",
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)",
+            "2026-03-28 req+contract 작성 (Figma get_design_context 기반)"
+          ]
+        }
+      }
+    },
+    "stu": {
+      "name": "학생관리",
+      "phase": "2차",
+      "items": {
+        "stu_001": {
+          "title": "수강생관리",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "stu_002": {
+          "title": "학적상태변경",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "stu_003": {
+          "title": "학생계정관리",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        }
+      }
+    },
+    "cls": {
+      "name": "수업관리",
+      "phase": "2차",
+      "items": {
+        "cls_001": {
+          "title": "교과관리",
+          "status": "pending",
+          "req": "req/cls_001_20260328_0100.md",
+          "contract": "contract/cls_001_20260328_0100.md",
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)",
+            "2026-03-28 req+contract 작성 (Figma get_design_context + BE 코드 분석 기반)"
+          ]
+        },
+        "cls_002": {
+          "title": "강의실관리",
+          "status": "pending",
+          "req": "req/cls_002_20260328_0100.md",
+          "contract": "contract/cls_002_20260328_0100.md",
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)",
+            "2026-03-28 req+contract 작성 (Figma get_design_context + BE 코드 분석 기반)"
+          ]
+        },
+        "cls_003": {
+          "title": "휴강정보관리",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "cls_004": {
+          "title": "강좌관리",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "cls_005": {
+          "title": "수강정보관리",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "cls_006": {
+          "title": "강사배정",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "cls_007": {
+          "title": "시간표관리 (4개 화면)",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "cls_008": {
+          "title": "수강생배정 + 강좌별수강생조회",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "cls_009": {
+          "title": "출결관리 (3개 화면)",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "cls_010": {
+          "title": "강사비관리 (2개 화면)",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "cls_011": {
+          "title": "강의계획서관리",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        }
+      }
+    },
+    "grd": {
+      "name": "성적관리",
+      "phase": "2차",
+      "items": {
+        "grd_001": {
+          "title": "성적기준관리",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "grd_002": {
+          "title": "성적처리 (행정)",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "grd_003": {
+          "title": "성적처리 (강사)",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "grd_004": {
+          "title": "성적정보조회",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        }
+      }
+    },
+    "cns": {
+      "name": "상담/평가관리",
+      "phase": "2차",
+      "items": {
+        "cns_001": {
+          "title": "상담기준관리",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "cns_002": {
+          "title": "상담관리 (행정)",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "cns_003": {
+          "title": "상담작성 (강사)",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "cns_004": {
+          "title": "상담정보조회",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "cns_005": {
+          "title": "평가기준관리",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "cns_006": {
+          "title": "평가관리 (행정)",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        },
+        "cns_007": {
+          "title": "평가결과",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        }
+      }
+    },
+    "doc": {
+      "name": "출력물관리",
+      "phase": "2차",
+      "items": {
+        "doc_001": {
+          "title": "출력물관리",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        }
+      }
+    },
+    "brd": {
+      "name": "게시판관리",
+      "phase": "2차",
+      "items": {
+        "brd_001": {
+          "title": "게시판관리",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": [
+            "2026-03-28 전체 리셋 (specs_2nd 오염 제거, Figma 원본 기반 재작성)"
+          ]
+        }
+      }
+    },
+    "reg": {
+      "name": "등록관리 이월",
+      "phase": "2차 (1차 이월)",
+      "items": {
+        "reg_001": {
+          "title": "등록정보조회 — 등록신규",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": []
+        },
+        "reg_002": {
+          "title": "등록정보조회 — 등록삭제",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": []
+        },
+        "reg_003": {
+          "title": "계좌관리 — 엑셀 업로드 일괄반영",
+          "status": "pending",
+          "req": null,
+          "contract": null,
+          "tc": [],
+          "history": []
+        }
+      }
+    }
+  }
+}
